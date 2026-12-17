@@ -1,0 +1,71 @@
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import Loader from './components/Loader';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Experience from './components/Experience';
+import Projects from './components/Projects';
+import Skills from './components/Skills';
+import Certifications from './components/Certifications';
+import Achievements from './components/Achievements';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import Cursor from './components/Cursor';
+import CommandPalette from './components/CommandPalette';
+import Background from './components/Background';
+import ChatWidget from './components/ChatWidget';
+import Terminal from './components/Terminal';
+import { initSmoothScroll } from './lib/scroll';
+
+export default function App() {
+  const [loading, setLoading] = useState(true);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
+
+  useEffect(() => initSmoothScroll(), []);
+
+  useEffect(() => {
+    const t = setTimeout(() => setLoading(false), 1900);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((o) => !o);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  return (
+    <div className="grain relative">
+      <AnimatePresence>{loading && <Loader key="loader" />}</AnimatePresence>
+      <motion.div
+        className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-sand-300 via-sand-400 to-clay-400"
+        style={{ scaleX: progress }}
+      />
+      <Background />
+      <Cursor />
+      <Navbar onOpenPalette={() => setPaletteOpen(true)} />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <main>
+        <Hero ready={!loading} />
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Certifications />
+        <Achievements />
+        <Contact />
+      </main>
+      <Footer />
+      <ChatWidget />
+      <Terminal />
+    </div>
+  );
+}
