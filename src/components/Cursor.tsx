@@ -30,9 +30,9 @@ export default function Cursor() {
     <>
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[80] -translate-x-1/2 -translate-y-1/2 rounded-full border border-sand-200/60 mix-blend-difference"
+        className={`pointer-events-none fixed left-0 top-0 z-[80] -translate-x-1/2 -translate-y-1/2 rounded-full border border-sand-200/60 transition-colors duration-200 ${hovering ? 'bg-sand-200/30 backdrop-blur-[1px]' : 'bg-transparent'}`}
         style={{ x: sx, y: sy }}
-        animate={{ width: hovering ? 56 : 28, height: hovering ? 56 : 28, backgroundColor: hovering ? 'rgba(243,235,221,0.9)' : 'rgba(243,235,221,0)' }}
+        animate={{ width: hovering ? 56 : 28, height: hovering ? 56 : 28, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 300, damping: 25 }}
       />
       <motion.div

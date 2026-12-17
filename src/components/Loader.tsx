@@ -11,11 +11,11 @@ export default function Loader() {
       <div className="flex flex-col items-center gap-6">
         <svg viewBox="0 0 120 120" className="h-24 w-24">
           <motion.circle
-            cx="60" cy="60" r="54" fill="none" stroke="#d9c6a5" strokeWidth="1.5" strokeDasharray="340"
+            cx="60" cy="60" r="54" fill="none" className="stroke-sand-300" strokeWidth="1.5" strokeDasharray="340"
             initial={{ strokeDashoffset: 340 }} animate={{ strokeDashoffset: 0 }} transition={{ duration: 1.4, ease: 'easeInOut' }}
           />
           <motion.text
-            x="60" y="70" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="34" fill="#f3ebdd"
+            x="60" y="70" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="34" className="fill-sand-100"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.8 }}
           >
             RR

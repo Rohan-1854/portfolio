@@ -50,9 +50,9 @@ export default function LeetCodeStats() {
   const C = 2 * Math.PI * R;
   // ring split into easy/medium/hard arcs, proportional to problems solved
   const parts = [
-    { key: 'easy', label: 'Easy', color: '#7fc8a9', n: s.solved.easy, of: s.total.easy },
-    { key: 'medium', label: 'Medium', color: '#d9c6a5', n: s.solved.medium, of: s.total.medium },
-    { key: 'hard', label: 'Hard', color: '#d08a6a', n: s.solved.hard, of: s.total.hard },
+    { key: 'easy', label: 'Easy', color: 'rgb(var(--easy))', n: s.solved.easy, of: s.total.easy },
+    { key: 'medium', label: 'Medium', color: 'rgb(var(--sand-300))', n: s.solved.medium, of: s.total.medium },
+    { key: 'hard', label: 'Hard', color: 'rgb(var(--clay-400))', n: s.solved.hard, of: s.total.hard },
   ];
   let offset = 0;
 
@@ -67,7 +67,7 @@ export default function LeetCodeStats() {
             <div>
               <h3 className="font-display text-2xl text-sand-50">LeetCode</h3>
               <p className="flex items-center gap-1.5 font-mono text-[11px] text-sand-400">
-                <span className={`h-1.5 w-1.5 rounded-full ${live ? 'animate-pulse bg-emerald-400' : 'bg-sand-400'}`} />
+                <span className={`h-1.5 w-1.5 rounded-full ${live ? 'animate-pulse bg-ok' : 'bg-sand-400'}`} />
                 {live ? 'live from leetcode.com' : 'latest snapshot'}
               </p>
             </div>
@@ -81,15 +81,15 @@ export default function LeetCodeStats() {
           {/* ring */}
           <div className="relative mx-auto h-44 w-44">
             <svg viewBox="0 0 160 160" className="h-full w-full -rotate-90">
-              <circle cx="80" cy="80" r={R} fill="none" stroke="rgba(232,220,198,0.08)" strokeWidth="10" />
+              <circle cx="80" cy="80" r={R} fill="none" style={{ stroke: 'rgb(var(--sand-200) / 0.08)' }} strokeWidth="10" />
               {parts.map((p) => {
                 const len = (p.n / s.solved.all) * C;
                 const el = (
                   <motion.circle
                     key={p.key}
-                    cx="80" cy="80" r={R} fill="none" stroke={p.color} strokeWidth="10" strokeLinecap="butt"
+                    cx="80" cy="80" r={R} fill="none" strokeWidth="10" strokeLinecap="butt"
                     strokeDasharray={`${Math.max(len - 3, 0)} ${C}`}
-                    style={{ strokeDashoffset: -offset }}
+                    style={{ strokeDashoffset: -offset, stroke: p.color }}
                     initial={{ opacity: 0 }}
                     animate={inView ? { opacity: 1 } : {}}
                     transition={{ duration: 0.8, delay: 0.2 }}

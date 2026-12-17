@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform, useVelocity } from 'framer-motion';
 import { Brain, Code2, Database, LayoutTemplate, Server, Shield, Users, Wrench } from 'lucide-react';
 import { skills } from '../data/profile';
 import { Reveal, SectionHeading } from './ui';
@@ -11,6 +11,12 @@ const icons: Record<string, JSX.Element> = {
 const marquee = skills.filter((s) => s.group !== 'Soft skills').flatMap((s) => s.items);
 
 export default function Skills() {
+  // the ticker leans and stretches with scroll speed
+  const { scrollY } = useScroll();
+  const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
+  const skew = useTransform(velocity, [-2500, 0, 2500], [12, 0, -12], { clamp: true });
+  const scaleY = useTransform(velocity, [-2500, 0, 2500], [1.15, 1, 1.15], { clamp: true });
+
   return (
     <section id="skills" className="relative">
       <div className="section pb-10">
@@ -42,6 +48,7 @@ export default function Skills() {
 
       {/* infinite tech ticker */}
       <div className="relative overflow-hidden border-y border-sand-200/10 py-6 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
+        <motion.div style={{ skewX: skew, scaleY }} className="flex w-max origin-center">
         <div className="flex w-max animate-marquee gap-10 hover:[animation-play-state:paused]">
           {[...marquee, ...marquee].map((s, i) => (
             <span key={i} className="flex items-center gap-10 font-display text-2xl text-sand-200/40 transition hover:text-sand-100 md:text-3xl">
@@ -49,6 +56,7 @@ export default function Skills() {
             </span>
           ))}
         </div>
+        </motion.div>
       </div>
     </section>
   );

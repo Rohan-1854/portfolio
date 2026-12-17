@@ -1,12 +1,19 @@
 /** @type {import('tailwindcss').Config} */
+// Colors come from CSS variables (see src/themes.css), so every theme can
+// recolor the whole site. Names stay semantic: ink = surfaces, sand = text and
+// accents, clay = secondary accent.
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+const scale = (prefix, steps) => Object.fromEntries(steps.map((s) => [s, v(`${prefix}-${s}`)]));
+
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        ink: { 950: '#0f0f0f', 900: '#161616', 800: '#1e1e1e', 700: '#2a2a2a', 600: '#3a3a3a', 500: '#555555' },
-        sand: { 50: '#faf6ef', 100: '#f3ebdd', 200: '#e8dcc6', 300: '#d9c6a5', 400: '#c8aa7e', 500: '#b8925f', 600: '#9c7746' },
-        clay: { 400: '#d08a6a', 500: '#bf6f4f' },
+        ink: scale('ink', [950, 900, 800, 700, 600, 500]),
+        sand: scale('sand', [50, 100, 200, 300, 400, 500, 600]),
+        clay: scale('clay', [400, 500]),
+        ok: v('easy'),
       },
       fontFamily: {
         display: ['"Fraunces"', 'serif'],
@@ -20,8 +27,17 @@ export default {
           '33%': { transform: 'translate(6%,-8%) scale(1.15)' },
           '66%': { transform: 'translate(-6%,6%) scale(0.9)' },
         },
+        aurora: {
+          '0%': { transform: 'translate(-10%, -5%) rotate(0deg) scale(1)' },
+          '50%': { transform: 'translate(10%, 5%) rotate(180deg) scale(1.2)' },
+          '100%': { transform: 'translate(-10%, -5%) rotate(360deg) scale(1)' },
+        },
       },
-      animation: { marquee: 'marquee 40s linear infinite', drift: 'drift 22s ease-in-out infinite' },
+      animation: {
+        marquee: 'marquee 40s linear infinite',
+        drift: 'drift 22s ease-in-out infinite',
+        aurora: 'aurora 26s linear infinite',
+      },
     },
   },
   plugins: [],

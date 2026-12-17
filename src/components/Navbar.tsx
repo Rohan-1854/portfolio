@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Command, Menu, SquareTerminal, X } from 'lucide-react';
+import ThemeSwitcher from './ThemeSwitcher';
 
 export const sections = [
   { id: 'about', label: 'About' },
@@ -59,9 +60,10 @@ export default function Navbar({ onOpenPalette }: { onOpenPalette: () => void })
         </ul>
 
         <div className="flex items-center gap-2">
+          <ThemeSwitcher />
           <button
             onClick={() => window.dispatchEvent(new Event('open-terminal'))}
-            className="flex items-center gap-1.5 rounded-full border border-emerald-400/25 px-3 py-1.5 font-mono text-xs text-emerald-300 transition hover:border-emerald-400/60 hover:bg-emerald-400/10"
+            className="flex items-center gap-1.5 rounded-full border border-ok/25 px-3 py-1.5 font-mono text-xs text-ok transition hover:border-ok/60 hover:bg-ok/10"
             aria-label="Open terminal"
             title="Open terminal (~)"
           >

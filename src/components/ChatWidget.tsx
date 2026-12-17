@@ -100,7 +100,7 @@ export default function ChatWidget() {
         aria-label={open ? 'Close chat' : 'Ask Rohan AI'}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.95 }}
-        className="fixed bottom-5 right-5 z-[75] flex h-14 w-14 items-center justify-center rounded-full bg-sand-200 text-ink-900 shadow-[0_15px_40px_-10px_rgba(217,198,165,0.7)] sm:bottom-6 sm:right-6"
+        className="fixed bottom-5 right-5 z-[75] flex h-14 w-14 items-center justify-center rounded-full bg-sand-200 text-ink-900 shadow-[0_15px_40px_-10px_rgb(var(--sand-300)/0.7)] sm:bottom-6 sm:right-6"
       >
         {!open && <span className="absolute inset-0 animate-ping rounded-full bg-sand-200/40" />}
         <AnimatePresence mode="wait" initial={false}>
@@ -125,7 +125,7 @@ export default function ChatWidget() {
             <div className="flex items-center gap-3 border-b border-sand-200/10 px-5 py-4">
               <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-sand-200 to-sand-500 font-display font-semibold text-ink-900">
                 RR
-                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-ink-800 bg-emerald-400" />
+                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-ink-800 bg-ok" />
               </div>
               <div className="flex-1">
                 <p className="font-medium text-sand-50">Ask Rohan</p>

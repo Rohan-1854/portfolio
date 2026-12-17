@@ -1,5 +1,6 @@
 import { motion, type HTMLMotionProps } from 'framer-motion';
 import type { ReactNode } from 'react';
+import { ScrambleText } from './effects';
 
 export const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -23,7 +24,7 @@ export function Reveal({ children, delay = 0, ...rest }: { children: ReactNode; 
 export function SectionHeading({ eyebrow, title, sub }: { eyebrow: string; title: ReactNode; sub?: string }) {
   return (
     <Reveal className="mb-14 max-w-2xl">
-      <p className="eyebrow">{eyebrow}</p>
+      <p className="eyebrow"><ScrambleText text={eyebrow} /></p>
       <h2 className="heading">{title}</h2>
       {sub && <p className="mt-4 text-base leading-relaxed text-sand-200/70">{sub}</p>}
     </Reveal>

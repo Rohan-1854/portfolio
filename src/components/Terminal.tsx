@@ -6,12 +6,13 @@ import { certificates } from '../data/certificates';
 import { askRohan, type ChatMsg } from '../lib/askRohan';
 import RichText from './RichText';
 import { lockScroll, scrollToId } from '../lib/scroll';
+import { THEMES, setTheme, themeColor, type ThemeId } from '../lib/theme';
 
 type Line = { id: number; node: ReactNode; tag?: string };
 
 const PROMPT = (
   <span className="shrink-0">
-    <span className="text-emerald-400">visitor</span>
+    <span className="text-ok">visitor</span>
     <span className="text-sand-400">@</span>
     <span className="text-sand-200">rohan.dev</span>
     <span className="text-sand-400">:~$</span>
@@ -24,12 +25,12 @@ const SECTIONS = ['about', 'experience', 'projects', 'skills', 'certifications',
 const COMMANDS = [
   'help', 'whoami', 'about', 'ls', 'cat', 'cd', 'projects', 'project', 'certs', 'skills', 'experience', 'education',
   'contact', 'resume', 'github', 'linkedin', 'leetcode', 'email', 'ask', 'nmap', 'whois', 'ping', 'sudo', 'hack', 'matrix',
-  'history', 'date', 'echo', 'clear', 'exit',
+  'history', 'date', 'echo', 'clear', 'exit', 'theme',
 ];
 
 const Dim = ({ children }: { children: ReactNode }) => <span className="text-sand-400/70">{children}</span>;
 const Hi = ({ children }: { children: ReactNode }) => <span className="text-sand-50">{children}</span>;
-const Ok = ({ children }: { children: ReactNode }) => <span className="text-emerald-400">{children}</span>;
+const Ok = ({ children }: { children: ReactNode }) => <span className="text-ok">{children}</span>;
 const Err = ({ children }: { children: ReactNode }) => <span className="text-clay-400">{children}</span>;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -44,12 +45,13 @@ function Matrix({ onDone }: { onDone: () => void }) {
     const drops = Array(cols).fill(0).map(() => Math.random() * -40);
     const chars = 'アイウエオカキクケコ01ROHANRAJ<>/{}#$%&SECURE';
     let raf = 0;
+    const bg = themeColor('ink-950', 0.12), hi = themeColor('sand-100'), base = themeColor('sand-400');
     const draw = () => {
-      ctx.fillStyle = 'rgba(15,15,15,0.12)';
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, c.width, c.height);
       ctx.font = '14px JetBrains Mono, monospace';
       drops.forEach((y, i) => {
-        ctx.fillStyle = Math.random() > 0.95 ? '#f3ebdd' : '#c8aa7e';
+        ctx.fillStyle = Math.random() > 0.95 ? hi : base;
         ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 14, y * 14);
         drops[i] = y * 14 > c.height && Math.random() > 0.975 ? 0 : y + 1;
       });
@@ -151,7 +153,7 @@ export default function Terminal() {
               ['skills', 'tech stack'], ['experience', 'work history'], ['education', 'education'],
               ['ask <question>', 'ask my AI assistant anything'], ['nmap rohan.dev', 'scan me 👀'], ['whois rohan', 'domain info'],
               ['cd <section>', 'jump to a section of the site'], ['resume', 'open my resume'], ['github · linkedin · leetcode · email', 'profile links'],
-              ['sudo hire-rohan', 'you know you want to'], ['matrix · hack', 'fun'], ['history · clear · exit', 'shell stuff'],
+              ['sudo hire-rohan', 'you know you want to'], ['theme [name]', 'switch theme: ' + THEMES.map((t) => t.id).join(', ')], ['matrix · hack', 'fun'], ['history · clear · exit', 'shell stuff'],
             ].map(([c, d]) => (
               <Fragment key={c}><Ok>{c}</Ok><Dim>{d}</Dim></Fragment>
             ))}
@@ -348,6 +350,12 @@ export default function Terminal() {
         break;
       }
       case 'matrix': setMatrix(true); break;
+      case 'theme': {
+        const t = THEMES.find((x) => x.id === arg.toLowerCase());
+        if (t) { setTheme(t.id as ThemeId); print(<Ok>theme set to {t.name} ({t.tagline})</Ok>); }
+        else print(<div><Dim>usage: theme &lt;name&gt;</Dim>{THEMES.map((x) => <div key={x.id}><Ok>{x.id.padEnd(10)}</Ok> <Dim>{x.tagline}</Dim></div>)}</div>);
+        break;
+      }
       case 'history': print(<div>{[...history].reverse().map((h, i) => <div key={i}><Dim>{String(i + 1).padStart(3)}</Dim>  {h}</div>)}</div>); break;
       case 'date': print(<span>{new Date().toString()}</span>); break;
       case 'echo': print(<span>{arg}</span>); break;
@@ -396,7 +404,7 @@ export default function Terminal() {
         if (m.length === 1) setInput(m[0] + ' ');
         else if (m.length > 1) print(<Dim>{m.join('  ')}</Dim>);
       } else {
-        const pool = parts[0] === 'cd' ? SECTIONS : parts[0] === 'nmap' ? ['rohan.dev'] : parts[0] === 'sudo' ? ['hire-rohan'] : [...FILES, ...DIRS];
+        const pool = parts[0] === 'theme' ? THEMES.map((t) => t.id) : parts[0] === 'cd' ? SECTIONS : parts[0] === 'nmap' ? ['rohan.dev'] : parts[0] === 'sudo' ? ['hire-rohan'] : [...FILES, ...DIRS];
         const m = pool.filter((f) => f.startsWith(parts[parts.length - 1]));
         if (m.length === 1) setInput([...parts.slice(0, -1), m[0]].join(' '));
         else if (m.length > 1) print(<Dim>{m.join('  ')}</Dim>);
@@ -446,7 +454,7 @@ export default function Terminal() {
                   autoComplete="off"
                   autoCapitalize="off"
                   spellCheck={false}
-                  className="min-w-0 flex-1 bg-transparent text-sand-50 caret-emerald-400 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                  className="min-w-0 flex-1 bg-transparent text-sand-50 caret-ok outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
                 />
               </div>
             </div>
