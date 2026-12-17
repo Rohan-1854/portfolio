@@ -41,14 +41,24 @@ async function reposFromApi(): Promise<Repo[]> {
     }));
 }
 
+// The number shown inside the <a href=".../stargazers"> link, whatever markup surrounds it.
+function countAfter(block: string, marker: string): number {
+  const i = block.indexOf(marker);
+  if (i < 0) return 0;
+  const end = block.indexOf('</a>', i);
+  const text = block.slice(i, end < 0 ? i + 2000 : end).replace(/<[^>]*>/g, ' ');
+  const n = text.match(/(\d[\d,]*)\s*$/)?.[1] ?? text.match(/>\s*(\d[\d,]*)/)?.[1];
+  return n ? Number(n.replace(/,/g, '')) : 0;
+}
+
 async function reposFromPage(): Promise<Repo[]> {
   const html = await (await fetch(`https://github.com/${USER}?tab=repositories`, { headers: UA })).text();
   const blocks = html.split('itemprop="owns"').slice(1);
   return blocks.map((b) => {
     const name = b.match(/href="\/[^/]+\/([^"]+)"[^>]*itemprop="name codeRepository"/)?.[1] ?? '';
     const language = b.match(/itemprop="programmingLanguage">([^<]+)/)?.[1]?.trim() ?? null;
-    const stars = Number(b.match(/\/stargazers"[^>]*>[\s\S]*?<\/svg>\s*([\d,]+)/)?.[1]?.replace(/,/g, '') ?? 0);
-    const forks = Number(b.match(/\/forks"[^>]*>[\s\S]*?<\/svg>\s*([\d,]+)/)?.[1]?.replace(/,/g, '') ?? 0);
+    const stars = countAfter(b, '/stargazers"');
+    const forks = countAfter(b, '/forks"');
     const pushedAt = b.match(/<relative-time[^>]*datetime="([^"]+)"/)?.[1] ?? null;
     return { name, language, stars, forks, pushedAt, url: `https://github.com/${USER}/${name}` };
   }).filter((r) => r.name);
