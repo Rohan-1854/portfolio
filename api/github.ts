@@ -41,14 +41,11 @@ async function reposFromApi(): Promise<Repo[]> {
     }));
 }
 
-// The number shown inside the <a href=".../stargazers"> link, whatever markup surrounds it.
-function countAfter(block: string, marker: string): number {
-  const i = block.indexOf(marker);
-  if (i < 0) return 0;
-  const end = block.indexOf('</a>', i);
-  const text = block.slice(i, end < 0 ? i + 2000 : end).replace(/<[^>]*>/g, ' ');
-  const n = text.match(/(\d[\d,]*)\s*$/)?.[1] ?? text.match(/>\s*(\d[\d,]*)/)?.[1];
-  return n ? Number(n.replace(/,/g, '')) : 0;
+// The number printed right after an octicon (star / fork). GitHub serves two
+// layouts (count inside a link, or in a plain span), and both put it after </svg>.
+function countAfterIcon(block: string, icon: string): number {
+  const m = block.match(new RegExp(`octicon-${icon}"(?:(?!<svg)[\\s\\S])*?</svg>\\s*([\\d,]+)`));
+  return m ? Number(m[1].replace(/,/g, '')) : 0;
 }
 
 async function reposFromPage(): Promise<Repo[]> {
@@ -57,8 +54,8 @@ async function reposFromPage(): Promise<Repo[]> {
   return blocks.map((b) => {
     const name = b.match(/href="\/[^/]+\/([^"]+)"[^>]*itemprop="name codeRepository"/)?.[1] ?? '';
     const language = b.match(/itemprop="programmingLanguage">([^<]+)/)?.[1]?.trim() ?? null;
-    const stars = countAfter(b, '/stargazers"');
-    const forks = countAfter(b, '/forks"');
+    const stars = countAfterIcon(b, 'star');
+    const forks = countAfterIcon(b, 'repo-forked');
     const pushedAt = b.match(/<relative-time[^>]*datetime="([^"]+)"/)?.[1] ?? null;
     return { name, language, stars, forks, pushedAt, url: `https://github.com/${USER}/${name}` };
   }).filter((r) => r.name);
