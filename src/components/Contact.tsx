@@ -4,6 +4,7 @@ import { Check, Copy, Github, Linkedin, Mail, Send } from 'lucide-react';
 import { profile } from '../data/profile';
 import { Reveal } from './ui';
 import { LeetCodeIcon } from './icons';
+import { ScrambleText } from './effects';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
@@ -38,7 +39,7 @@ export default function Contact() {
     <section id="contact" className="section">
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
         <Reveal>
-          <p className="eyebrow">07 · Contact</p>
+          <p className="eyebrow"><ScrambleText text="07 · Contact" /></p>
           <h2 className="heading">Let's build something <span className="text-gradient italic">together</span>.</h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-sand-200/70">
             I'm looking for internships and full-time roles in full-stack, AI and security engineering. My inbox is always open.
@@ -50,7 +51,7 @@ export default function Contact() {
               <span className="block text-xs text-sand-400">Email</span>
               <span className="text-sand-50">{profile.email}</span>
             </span>
-            {copied ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} className="text-sand-400" />}
+            {copied ? <Check size={16} className="text-ok" /> : <Copy size={16} className="text-sand-400" />}
           </button>
 
           <div className="mt-4 flex flex-wrap gap-3">

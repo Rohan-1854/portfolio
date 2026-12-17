@@ -1,0 +1,76 @@
+/* ───────────────────────── Themes ─────────────────────────
+   Each theme sets RGB channels ("R G B") so Tailwind can add opacity.
+   ink = backgrounds/surfaces, sand = text + main accent, clay = 2nd accent,
+   easy = success/green, glass-* = frosted panel tint. */
+
+:root,
+[data-theme='sand'] {
+  color-scheme: dark;
+  --ink-950: 15 15 15; --ink-900: 22 22 22; --ink-800: 30 30 30; --ink-700: 42 42 42; --ink-600: 58 58 58; --ink-500: 85 85 85;
+  --sand-50: 250 246 239; --sand-100: 243 235 221; --sand-200: 232 220 198; --sand-300: 217 198 165;
+  --sand-400: 200 170 126; --sand-500: 184 146 95; --sand-600: 156 119 70;
+  --clay-400: 208 138 106; --clay-500: 191 111 79;
+  --easy: 127 200 169;
+  --glass-tint: 243 235 221; --glass-a: 0.075; --glass-b: 0.02;
+  --glass-strong: 30 30 30; --glass-strong-a: 0.75;
+  --shadow: 0 0 0;
+}
+
+[data-theme='cream'] {
+  color-scheme: light;
+  --ink-950: 252 249 243; --ink-900: 245 239 228; --ink-800: 236 227 210; --ink-700: 222 209 186; --ink-600: 200 186 160; --ink-500: 160 146 122;
+  --sand-50: 26 24 21; --sand-100: 38 34 29; --sand-200: 60 53 44; --sand-300: 104 82 56;
+  --sand-400: 140 104 62; --sand-500: 122 90 52; --sand-600: 100 74 42;
+  --clay-400: 184 92 58; --clay-500: 160 74 44;
+  --easy: 34 140 96;
+  --glass-tint: 255 255 255; --glass-a: 0.6; --glass-b: 0.3;
+  --glass-strong: 252 249 243; --glass-strong-a: 0.85;
+  --shadow: 90 70 40;
+}
+
+[data-theme='matrix'] {
+  color-scheme: dark;
+  --ink-950: 2 6 4; --ink-900: 5 11 8; --ink-800: 9 19 14; --ink-700: 15 31 23; --ink-600: 26 50 38; --ink-500: 48 80 62;
+  --sand-50: 236 255 244; --sand-100: 205 255 225; --sand-200: 160 248 196; --sand-300: 92 240 150;
+  --sand-400: 57 222 120; --sand-500: 40 190 100; --sand-600: 30 150 80;
+  --clay-400: 0 229 255; --clay-500: 0 186 220;
+  --easy: 92 240 150;
+  --glass-tint: 120 255 180; --glass-a: 0.06; --glass-b: 0.015;
+  --glass-strong: 6 16 11; --glass-strong-a: 0.8;
+  --shadow: 0 0 0;
+}
+
+[data-theme='aurora'] {
+  color-scheme: dark;
+  --ink-950: 7 5 18; --ink-900: 11 9 28; --ink-800: 19 16 44; --ink-700: 31 27 66; --ink-600: 50 44 94; --ink-500: 82 74 132;
+  --sand-50: 248 246 255; --sand-100: 236 232 255; --sand-200: 214 206 255; --sand-300: 178 160 255;
+  --sand-400: 148 120 255; --sand-500: 122 92 240; --sand-600: 98 70 208;
+  --clay-400: 56 220 240; --clay-500: 236 72 153;
+  --easy: 74 222 168;
+  --glass-tint: 200 190 255; --glass-a: 0.08; --glass-b: 0.02;
+  --glass-strong: 19 16 44; --glass-strong-a: 0.75;
+  --shadow: 0 0 0;
+}
+
+[data-theme='synthwave'] {
+  color-scheme: dark;
+  --ink-950: 13 7 18; --ink-900: 20 10 28; --ink-800: 30 16 40; --ink-700: 46 24 60; --ink-600: 70 36 88; --ink-500: 104 60 124;
+  --sand-50: 255 247 242; --sand-100: 255 234 222; --sand-200: 255 212 192; --sand-300: 255 178 140;
+  --sand-400: 255 140 98; --sand-500: 245 112 80; --sand-600: 214 82 62;
+  --clay-400: 255 84 176; --clay-500: 224 56 150;
+  --easy: 96 232 200;
+  --glass-tint: 255 190 220; --glass-a: 0.07; --glass-b: 0.02;
+  --glass-strong: 30 16 40; --glass-strong-a: 0.78;
+  --shadow: 0 0 0;
+}
+
+/* Theme switch: the new theme grows as a circle from the click point
+   (View Transitions API; see src/lib/theme.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}

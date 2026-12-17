@@ -19,9 +19,10 @@ type Data = {
 };
 
 const LANG_COLORS: Record<string, string> = {
-  TypeScript: '#d9c6a5', JavaScript: '#e8dcc6', Python: '#7fc8a9', PHP: '#b8925f', CSS: '#d08a6a', HTML: '#bf6f4f', Java: '#c8aa7e', 'C++': '#9c7746',
+  TypeScript: 'rgb(var(--sand-300))', JavaScript: 'rgb(var(--sand-200))', Python: 'rgb(var(--easy))', PHP: 'rgb(var(--sand-500))',
+  CSS: 'rgb(var(--clay-400))', HTML: 'rgb(var(--clay-500))', Java: 'rgb(var(--sand-400))', 'C++': 'rgb(var(--sand-600))',
 };
-const LEVELS = ['rgba(232,220,198,0.06)', 'rgba(200,170,126,0.35)', 'rgba(200,170,126,0.55)', 'rgba(217,198,165,0.8)', '#f3ebdd'];
+const LEVELS = ['rgb(var(--sand-200) / 0.07)', 'rgb(var(--sand-400) / 0.35)', 'rgb(var(--sand-400) / 0.6)', 'rgb(var(--sand-300) / 0.85)', 'rgb(var(--sand-100))'];
 
 function ago(iso: string | null) {
   if (!iso) return '';
@@ -75,7 +76,7 @@ export default function GitHubActivity() {
             <div>
               <h3 className="font-display text-2xl text-sand-50">GitHub activity</h3>
               <p className="flex items-center gap-1.5 font-mono text-[11px] text-sand-400">
-                <span className={`h-1.5 w-1.5 rounded-full ${data ? 'animate-pulse bg-emerald-400' : 'bg-sand-400'}`} />
+                <span className={`h-1.5 w-1.5 rounded-full ${data ? 'animate-pulse bg-ok' : 'bg-sand-400'}`} />
                 {data ? 'live from github.com' : 'loading…'}
               </p>
             </div>
@@ -143,14 +144,14 @@ export default function GitHubActivity() {
                       whileInView={{ width: `${(n / langTotal) * 100}%` }}
                       viewport={{ once: true }}
                       transition={{ duration: 1, delay: 0.2 + i * 0.1 }}
-                      style={{ backgroundColor: LANG_COLORS[l] ?? '#8a8a8a' }}
+                      style={{ backgroundColor: LANG_COLORS[l] ?? 'rgb(var(--ink-500))' }}
                     />
                   ))}
                 </div>
                 <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-sand-200/80">
                   {langs.map(([l, n]) => (
                     <span key={l} className="flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: LANG_COLORS[l] ?? '#8a8a8a' }} />
+                      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: LANG_COLORS[l] ?? 'rgb(var(--ink-500))' }} />
                       {l} <span className="text-sand-400/70">{Math.round((n / langTotal) * 100)}%</span>
                     </span>
                   ))}
@@ -163,7 +164,7 @@ export default function GitHubActivity() {
                   {data.repos.slice(0, 4).map((r) => (
                     <li key={r.name}>
                       <a href={r.url} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-xl border border-sand-200/10 bg-ink-800/40 px-4 py-2.5 transition hover:border-sand-300/30">
-                        <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: LANG_COLORS[r.language ?? ''] ?? '#8a8a8a' }} />
+                        <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: LANG_COLORS[r.language ?? ''] ?? 'rgb(var(--ink-500))' }} />
                         <span className="flex-1 truncate font-mono text-sm text-sand-100 group-hover:text-sand-50">{r.name}</span>
                         {r.stars > 0 && <span className="flex items-center gap-1 text-xs text-sand-300"><Star size={11} />{r.stars}</span>}
                         <span className="shrink-0 font-mono text-[11px] text-sand-400">{ago(r.pushedAt)}</span>

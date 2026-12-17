@@ -25,7 +25,7 @@ export default function Experience() {
             <Reveal key={e.role} delay={i * 0.05} className="relative">
               <span className="absolute -left-8 top-7 flex h-4 w-4 items-center justify-center md:-left-12 md:h-6 md:w-6">
                 <span className="absolute h-full w-full animate-ping rounded-full bg-sand-300/20" />
-                <span className="h-2.5 w-2.5 rounded-full bg-sand-300 shadow-[0_0_20px_rgba(217,198,165,0.8)] md:h-3 md:w-3" />
+                <span className="h-2.5 w-2.5 rounded-full bg-sand-300 shadow-[0_0_20px_rgb(var(--sand-300)/0.8)] md:h-3 md:w-3" />
               </span>
 
               <article className="glass group rounded-3xl p-6 transition duration-500 hover:-translate-y-1 hover:border-sand-300/30 sm:p-8">

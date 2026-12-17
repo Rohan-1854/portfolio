@@ -40,7 +40,7 @@ function TiltCard({ p, index, onOpen }: { p: Project; index: number; onOpen: () 
       <motion.div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: useTransform([glowX, glowY], ([x, y]) => `radial-gradient(400px circle at ${x} ${y}, rgba(232,220,198,0.12), transparent 50%)`) }}
+        style={{ background: useTransform([glowX, glowY], ([x, y]) => `radial-gradient(400px circle at ${x} ${y}, rgb(var(--sand-200) / 0.12), transparent 50%)`) }}
       />
       <div className={`relative h-40 overflow-hidden bg-gradient-to-br ${p.accent}`}>
         <span className="absolute -bottom-6 right-3 font-display text-[7rem] font-semibold leading-none text-sand-50/10 transition duration-700 group-hover:-translate-y-2 group-hover:text-sand-50/20">

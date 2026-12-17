@@ -4,6 +4,7 @@ import { ArrowRight, Download, Github, Linkedin, Mail, MessageCircle, Search, Sq
 import { sections } from './Navbar';
 import { profile } from '../data/profile';
 import { scrollToId } from '../lib/scroll';
+import { THEMES, setTheme } from '../lib/theme';
 
 type Item = { label: string; hint: string; icon: JSX.Element; run: () => void };
 
@@ -22,6 +23,7 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
       })),
       { label: 'Open hacker terminal', hint: '~', icon: <SquareTerminal size={15} />, run: () => window.dispatchEvent(new Event('open-terminal')) },
       { label: 'Ask the AI about Rohan', hint: 'AI', icon: <MessageCircle size={15} />, run: () => window.dispatchEvent(new Event('open-chat')) },
+      ...THEMES.map((t) => ({ label: `Theme: ${t.name}`, hint: t.tagline, icon: <span className="block h-3.5 w-3.5 rounded-full" style={{ background: `linear-gradient(135deg, ${t.swatch[1]}, ${t.swatch[2]})` }} />, run: () => setTheme(t.id) })),
       { label: 'Download resume', hint: 'PDF', icon: <Download size={15} />, run: () => window.open(profile.resume, '_blank') },
       { label: 'Open GitHub', hint: 'Link', icon: <Github size={15} />, run: () => window.open(profile.socials.github, '_blank') },
       { label: 'Open LinkedIn', hint: 'Link', icon: <Linkedin size={15} />, run: () => window.open(profile.socials.linkedin, '_blank') },

@@ -1,0 +1,53 @@
+export type ThemeId = 'sand' | 'cream' | 'matrix' | 'aurora' | 'synthwave';
+
+export const THEMES: { id: ThemeId; name: string; tagline: string; swatch: [string, string, string] }[] = [
+  { id: 'sand', name: 'Sand', tagline: 'Beige & charcoal', swatch: ['#161616', '#d9c6a5', '#d08a6a'] },
+  { id: 'cream', name: 'Cream', tagline: 'Light mode', swatch: ['#f5efe4', '#68523a', '#b85c3a'] },
+  { id: 'matrix', name: 'Matrix', tagline: 'Hacker green', swatch: ['#050b08', '#5cf096', '#00e5ff'] },
+  { id: 'aurora', name: 'Aurora', tagline: 'Purple & cyan', swatch: ['#0b091c', '#b2a0ff', '#38dcf0'] },
+  { id: 'synthwave', name: 'Synthwave', tagline: 'Sunset neon', swatch: ['#140a1c', '#ffb28c', '#ff54b0'] },
+];
+
+const KEY = 'theme';
+
+export function currentTheme(): ThemeId {
+  const t = document.documentElement.dataset.theme as ThemeId | undefined;
+  return t && THEMES.some((x) => x.id === t) ? t : 'sand';
+}
+
+/** Reads a theme color as "rgb(r g b / a)" for canvas drawing. */
+export function themeColor(name: string, alpha = 1): string {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim() || '217 198 165';
+  return `rgb(${v} / ${alpha})`;
+}
+
+function apply(id: ThemeId) {
+  document.documentElement.dataset.theme = id;
+  try {
+    localStorage.setItem(KEY, id);
+  } catch {
+    /* storage unavailable */
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  meta?.setAttribute('content', THEMES.find((t) => t.id === id)!.swatch[0]);
+  window.dispatchEvent(new CustomEvent('themechange', { detail: id }));
+}
+
+/** Switches theme. With a click position, the new theme spreads out as a circle from it. */
+export function setTheme(id: ThemeId, origin?: { x: number; y: number }) {
+  if (id === currentTheme()) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
+  if (!doc.startViewTransition || reduce) return apply(id);
+
+  const x = origin?.x ?? window.innerWidth / 2;
+  const y = origin?.y ?? window.innerHeight / 2;
+  const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  const t = doc.startViewTransition(() => apply(id));
+  t.ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+      { duration: 750, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' },
+    );
+  }).catch(() => {});
+}
