@@ -74,3 +74,145 @@
 ::view-transition-new(root) {
   z-index: 9999;
 }
+
+/* ══════════ Palettes from open-source themes ══════════
+   nordtheme/nord · catppuccin/catppuccin · dracula/dracula-theme ·
+   enkia/tokyo-night-vscode-theme · morhetz/gruvbox, plus a neo-brutalist UI.
+   Some also change the UI style (font, corners, shadows, effects). */
+
+:root { --font-display: 'Fraunces'; }
+
+/* 1 · Nord Snow: light, arctic, calm. Clean sans display. */
+[data-theme='nord'] {
+  color-scheme: light;
+  --font-display: 'Space Grotesk';
+  --ink-950: 236 239 244; --ink-900: 229 233 240; --ink-800: 216 222 233; --ink-700: 200 208 222; --ink-600: 174 184 202; --ink-500: 123 136 161;
+  --sand-50: 46 52 64; --sand-100: 59 66 82; --sand-200: 67 76 94; --sand-300: 94 129 172;
+  --sand-400: 76 106 146; --sand-500: 100 120 150; --sand-600: 120 135 160;
+  --clay-400: 191 97 106; --clay-500: 180 142 173;
+  --easy: 110 150 90;
+  --glass-tint: 255 255 255; --glass-a: 0.55; --glass-b: 0.25;
+  --glass-strong: 236 239 244; --glass-strong-a: 0.85;
+  --shadow: 46 52 64;
+}
+
+/* 2 · Catppuccin Mocha: soft pastels, extra-rounded, friendly. */
+[data-theme='catppuccin'] {
+  color-scheme: dark;
+  --ink-950: 24 24 37; --ink-900: 30 30 46; --ink-800: 49 50 68; --ink-700: 69 71 90; --ink-600: 88 91 112; --ink-500: 108 112 134;
+  --sand-50: 230 235 255; --sand-100: 205 214 244; --sand-200: 186 194 222; --sand-300: 203 166 247;
+  --sand-400: 180 190 254; --sand-500: 166 173 200; --sand-600: 147 153 178;
+  --clay-400: 245 194 231; --clay-500: 250 179 135;
+  --easy: 166 227 161;
+  --glass-tint: 205 214 244; --glass-a: 0.07; --glass-b: 0.025;
+  --glass-strong: 30 30 46; --glass-strong-a: 0.82;
+  --shadow: 0 0 0;
+}
+[data-theme='catppuccin'] .rounded-3xl { border-radius: 2.25rem; }
+[data-theme='catppuccin'] .rounded-2xl { border-radius: 1.5rem; }
+
+/* 3 · Dracula: the classic purple / pink / green dark theme. */
+[data-theme='dracula'] {
+  color-scheme: dark;
+  --ink-950: 25 26 33; --ink-900: 40 42 54; --ink-800: 52 55 70; --ink-700: 68 71 90; --ink-600: 80 84 108; --ink-500: 98 114 164;
+  --sand-50: 248 248 242; --sand-100: 236 236 230; --sand-200: 220 220 214; --sand-300: 189 147 249;
+  --sand-400: 220 140 230; --sand-500: 130 140 190; --sand-600: 98 114 164;
+  --clay-400: 255 121 198; --clay-500: 139 233 253;
+  --easy: 80 250 123;
+  --glass-tint: 248 248 242; --glass-a: 0.06; --glass-b: 0.02;
+  --glass-strong: 40 42 54; --glass-strong-a: 0.82;
+  --shadow: 0 0 0;
+}
+
+/* 4 · Tokyo Night: city-at-night blues with neon glow borders. */
+[data-theme='tokyo'] {
+  color-scheme: dark;
+  --font-display: 'Syne';
+  --ink-950: 22 22 30; --ink-900: 26 27 38; --ink-800: 36 40 59; --ink-700: 41 46 66; --ink-600: 65 72 104; --ink-500: 86 95 137;
+  --sand-50: 220 228 255; --sand-100: 192 202 245; --sand-200: 169 177 214; --sand-300: 122 162 247;
+  --sand-400: 125 207 255; --sand-500: 115 122 162; --sand-600: 86 95 137;
+  --clay-400: 187 154 247; --clay-500: 255 158 100;
+  --easy: 158 206 106;
+  --glass-tint: 122 162 247; --glass-a: 0.06; --glass-b: 0.015;
+  --glass-strong: 26 27 38; --glass-strong-a: 0.82;
+  --shadow: 0 0 0;
+}
+[data-theme='tokyo'] .glass {
+  border-color: rgb(var(--sand-300) / 0.22);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 0 40px -12px rgb(var(--clay-400) / 0.45);
+}
+[data-theme='tokyo'] .btn-primary { box-shadow: 0 0 30px -4px rgb(var(--sand-300) / 0.7); }
+[data-theme='tokyo'] .heading, [data-theme='tokyo'] h1 { letter-spacing: -0.03em; }
+
+/* 5 · Gruvbox Retro: warm CRT terminal, mono type, square corners, scanlines. */
+[data-theme='gruvbox'] {
+  color-scheme: dark;
+  --font-display: 'JetBrains Mono';
+  --ink-950: 29 32 33; --ink-900: 40 40 40; --ink-800: 50 48 47; --ink-700: 60 56 54; --ink-600: 80 73 69; --ink-500: 102 92 84;
+  --sand-50: 251 241 199; --sand-100: 235 219 178; --sand-200: 213 196 161; --sand-300: 250 189 47;
+  --sand-400: 254 128 25; --sand-500: 168 153 132; --sand-600: 146 131 116;
+  --clay-400: 251 73 52; --clay-500: 142 192 124;
+  --easy: 184 187 38;
+  --glass-tint: 235 219 178; --glass-a: 0.05; --glass-b: 0.02;
+  --glass-strong: 40 40 40; --glass-strong-a: 0.9;
+  --shadow: 0 0 0;
+}
+[data-theme='gruvbox'] .rounded-3xl, [data-theme='gruvbox'] .rounded-2xl, [data-theme='gruvbox'] .rounded-xl { border-radius: 4px; }
+[data-theme='gruvbox'] .btn, [data-theme='gruvbox'] .btn-primary, [data-theme='gruvbox'] .btn-ghost { border-radius: 4px; }
+[data-theme='gruvbox'] h1 { letter-spacing: -0.06em; }
+[data-theme='gruvbox'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 3px);
+}
+
+/* 6 · Neo-Brutal: loud, flat, thick outlines and hard offset shadows. */
+[data-theme='brutal'] {
+  color-scheme: light;
+  --font-display: 'Space Grotesk';
+  --ink-950: 255 253 245; --ink-900: 255 247 222; --ink-800: 255 236 190; --ink-700: 245 222 160; --ink-600: 200 186 140; --ink-500: 120 110 90;
+  --sand-50: 10 10 10; --sand-100: 20 20 20; --sand-200: 40 40 40; --sand-300: 230 57 115;
+  --sand-400: 70 70 70; --sand-500: 90 90 90; --sand-600: 110 110 110;
+  --clay-400: 255 205 50; --clay-500: 58 134 255;
+  --easy: 0 168 107;
+  --shadow: 10 10 10;
+}
+[data-theme='brutal'] .glass,
+[data-theme='brutal'] .glass-strong {
+  background: rgb(var(--ink-950));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 2px solid rgb(var(--sand-50));
+  box-shadow: 5px 5px 0 rgb(var(--sand-50));
+}
+[data-theme='brutal'] .btn-primary {
+  background: rgb(var(--clay-400));
+  color: rgb(var(--sand-50));
+  border: 2px solid rgb(var(--sand-50));
+  box-shadow: 4px 4px 0 rgb(var(--sand-50));
+}
+[data-theme='brutal'] .btn-primary:hover { box-shadow: 6px 6px 0 rgb(var(--sand-50)); }
+[data-theme='brutal'] .chip { border: 1.5px solid rgb(var(--sand-50)); background: rgb(var(--clay-400) / 0.35); color: rgb(var(--sand-50)); }
+[data-theme='brutal'] .rounded-3xl, [data-theme='brutal'] .rounded-2xl { border-radius: 12px; }
+[data-theme='brutal'] .text-gradient {
+  color: rgb(var(--sand-50));
+  background: linear-gradient(transparent 58%, rgb(var(--clay-400)) 58%, rgb(var(--clay-400)) 92%, transparent 92%);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+}
+[data-theme='brutal'] .grain::after { display: none; }
+
+/* Dracula UI: gradient outline on every glass card */
+[data-theme='dracula'] .glass {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(135deg, rgb(var(--ink-800) / 0.78), rgb(var(--ink-900) / 0.7)) padding-box,
+    linear-gradient(135deg, rgb(var(--sand-300) / 0.7), rgb(var(--clay-400) / 0.5), rgb(var(--clay-500) / 0.45)) border-box;
+}
+[data-theme='dracula'] .btn-primary {
+  background: linear-gradient(110deg, rgb(var(--sand-300)), rgb(var(--clay-400)));
+  color: rgb(var(--ink-950));
+}

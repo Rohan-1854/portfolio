@@ -16,7 +16,7 @@ export default {
         ok: v('easy'),
       },
       fontFamily: {
-        display: ['"Fraunces"', 'serif'],
+        display: ['var(--font-display)', '"Fraunces"', 'serif'],
         sans: ['"Inter"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
