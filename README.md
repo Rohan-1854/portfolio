@@ -1,8 +1,31 @@
 # Rohan Raj — Portfolio
 
-React + Vite + TypeScript + Tailwind + Framer Motion. Beige / dark-grey glass design.
+### 🔗 Live: **[rohan-raj.vercel.app](https://rohan-raj.vercel.app)**
 
-## Run it
+[![Live site](https://img.shields.io/badge/Live-rohan--raj.vercel.app-d9c6a5?style=for-the-badge&logo=vercel&logoColor=161616&labelColor=f3ebdd)](https://rohan-raj.vercel.app)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-rohan--raj-2a2a2a?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/rohan-raj-4b8438291)
+[![LeetCode](https://img.shields.io/badge/LeetCode-300%2B%20solved-2a2a2a?style=for-the-badge&logo=leetcode)](https://leetcode.com/u/f1LT2E5GiX/)
+
+[![Portfolio preview](docs/preview.jpg)](https://rohan-raj.vercel.app)
+
+Personal portfolio of **Rohan Raj**, cybersecurity engineer, AI agent builder and secure full-stack developer.
+Glass UI in beige and dark grey, with animations throughout.
+
+## Features
+
+- **"Ask Rohan" AI assistant**: a chatbot (Groq, GPT-OSS 120B) that answers questions about my work, grounded only in this site's data. It refuses off-topic requests and has a server-side rate limit. If the AI is unavailable, it falls back to offline keyword answers.
+- **Interactive hacker terminal**: press <kbd>~</kbd>. Try `help`, `nmap rohan.dev`, `cat .secrets`, `ask <question>`, `sudo hire-rohan`.
+- **Live stats**: LeetCode (solved by difficulty, rank, streak) and GitHub (contribution calendar, languages, recent repos), fetched by serverless functions and cached for an hour.
+- **26 certifications** with real thumbnails, category filters and a viewer that opens the original PDF and verify links.
+- Projects with 3D tilt cards and filters, an experience timeline that draws itself as you scroll, and animated counters.
+- Smooth scrolling (Lenis), a Ctrl+K command palette, a custom cursor, a scroll progress bar and a loading screen.
+- Responsive, keyboard accessible, and respects `prefers-reduced-motion`.
+
+## Tech stack
+
+React 18 · TypeScript · Vite · Tailwind CSS · Framer Motion · Lenis · Vercel Serverless Functions · Groq API
+
+## Run locally
 
 ```bash
 npm install
@@ -10,44 +33,35 @@ npm run dev      # http://localhost:5173
 npm run build    # production build in dist/
 ```
 
-## Update your content
+For the AI assistant, create `.env.local` with `GROQ_API_KEY=your_key` (free key at https://console.groq.com/keys).
+Without it the chatbot runs in offline "quick answers" mode.
+
+## Update the content
 
 | What | File |
 |---|---|
 | Name, bio, stats, socials, experience, education, achievements, skills | `src/data/profile.ts` |
 | Projects | `src/data/projects.ts` |
 | Certificates | `src/data/certificates.ts` |
-| Resume | replace `public/resume.pdf` |
+| Resume | `public/resume.pdf` |
 
-### Adding a certificate
-1. Put the PDF in your certificates folder.
-2. Run `npm run certs -- "C:/path/to/Certificates"`. This copies the PDFs into `public/certificates/` and makes `.webp` thumbnails.
-3. Add an entry in `src/data/certificates.ts` (`id` = file name in lowercase with dashes).
+The chatbot's knowledge is built from these files automatically (`src/data/knowledge.ts`).
 
-## Background video
-Put an MP4 at `public/hero.mp4` and it plays behind the hero automatically (muted, looped, 40% opacity).
-Keep it short (10–20 s) and small (under 5 MB, 1080p, no audio). Without it, the animated particle network is shown.
+**Adding a certificate:** put the PDF in your certificates folder, run `npm run certs -- "C:/path/to/Certificates"` (copies PDFs to `public/certificates/` and makes `.webp` thumbnails), then add an entry in `src/data/certificates.ts`.
 
-## AI chatbot ("Ask Rohan")
-The bot answers from your data files (`src/data/knowledge.ts` builds its knowledge base automatically).
-1. Get a free key at https://console.groq.com/keys
-2. Locally: create `.env.local` with `GROQ_API_KEY=your_key`, then restart `npm run dev`.
-3. On Vercel: Project → Settings → Environment Variables → add `GROQ_API_KEY`.
+**Background video:** add `public/hero.mp4` (short, muted, under 5 MB) and it plays behind the hero. Otherwise an animated particle network is shown.
 
-Without a key the bot still works in "quick answers" mode (keyword-based, offline).
-The key stays on the server (`api/chat.ts`) and is never sent to the browser. Requests are rate-limited.
+**GitHub calendar:** set `SHOW_CONTRIBUTION_CALENDAR = false` in `src/components/GitHubActivity.tsx` to hide it.
 
-## Live stats
-- `api/leetcode.ts`: LeetCode stats for `f1LT2E5GiX` (no key needed).
-- `api/github.ts`: contribution calendar, repos, languages and stars for `Rohan-1854` (no key needed; an optional `GITHUB_TOKEN` env var is used only as a fallback).
-- Both are cached by Vercel for 1 hour. To hide the contribution calendar, set `SHOW_CONTRIBUTION_CALENDAR = false` in `src/components/GitHubActivity.tsx`.
+## Deployment
 
-## Terminal
-Press `~` (or the "terminal" button) to open it. Commands live in `src/components/Terminal.tsx`; type `help` to list them.
+Hosted on Vercel and connected to this repo: every push to `main` deploys automatically.
+Environment variable: `GROQ_API_KEY` (required for AI answers). `GITHUB_TOKEN` is optional and only used as a fallback for repo stats.
 
-## Deploy (free)
-Push to GitHub, then import the repo on vercel.com or netlify.com. Build command `npm run build`, output folder `dist`.
+## Server functions (`api/`)
 
-## Shortcuts
-- `Ctrl + K` opens the command palette.
-- On certificates, use `←` / `→` to browse.
+| Route | Purpose |
+|---|---|
+| `POST /api/chat` | Streams AI answers. The key stays on the server; input is capped at 12 messages × 600 characters; 12 requests per minute per IP. |
+| `GET /api/leetcode` | Public LeetCode stats (cached 1 h) |
+| `GET /api/github` | Contribution calendar and repository stats (cached 1 h) |

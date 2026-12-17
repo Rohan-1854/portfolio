@@ -5,3 +5,6 @@ scripts/cert-text.json
 .env.local
 .vercel
 *.tsbuildinfo
+
+.vercel
+.env*
