@@ -47,7 +47,8 @@ export default function ThemeSwitcher() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.96 }}
             transition={{ duration: 0.18 }}
-            className="glass-strong absolute right-0 top-11 z-50 w-60 rounded-2xl p-2 shadow-2xl"
+            className="glass-strong absolute right-0 top-11 z-50 max-h-[75vh] w-64 overflow-y-auto rounded-2xl p-2 shadow-2xl"
+            data-lenis-prevent
             role="menu"
           >
             <p className="px-3 pb-2 pt-1 font-mono text-[10px] uppercase tracking-[0.25em] text-sand-400">Theme</p>

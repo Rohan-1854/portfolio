@@ -4,9 +4,9 @@
 
 export const profile = {
   name: 'Rohan Raj',
-  roles: ['Cybersecurity Engineer', 'Ethical Hacker & CTF Player', 'AI Agent Builder', 'Secure Full-Stack Developer'],
+  roles: ['Cybersecurity Engineer', 'Penetration Tester & Malware Analyst', 'Incident Responder', 'AI Agent Builder', 'Secure Full-Stack Developer'],
   tagline:
-    'I find weaknesses before attackers do: threat analysis, OSINT tooling and hardened, audited web platforms, with AI agents added where they help.',
+    'I find weaknesses before attackers do and respond fast when they strike: penetration testing, malware analysis, incident response and OSINT tooling, plus hardened, audited web platforms.',
   location: 'Phagwara, Punjab, India',
   email: 'rohanraj1854@gmail.com',
   resume: '/resume.pdf',
@@ -18,7 +18,7 @@ export const profile = {
   about: [
     "I'm a Computer Science undergraduate at Lovely Professional University who likes building things end to end, from the data model and API to the UI people actually touch.",
     'Lately I have been working on multi-agent LLM systems with LangGraph and RAG, and on security-first web apps: hash-chained audit trails, encryption at rest, rate limiting and audited fixes backed by automated tests.',
-    "Outside of projects I solve algorithm problems, play CTFs and collect certificates in networking, cloud and AI.",
+    "My security focus is penetration testing, malware analysis and incident response. Outside of projects I solve algorithm problems, play CTFs and collect certificates in networking, cloud and AI.",
   ],
   stats: [
     { value: 300, suffix: '+', label: 'LeetCode problems' },
