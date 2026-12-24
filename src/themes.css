@@ -71,6 +71,13 @@
   animation: none;
   mix-blend-mode: normal;
 }
+/* moving between pages: crossfade, while a project cover grows into place */
+[data-nav]::view-transition-old(root) { animation: page-out 0.3s ease both; }
+[data-nav]::view-transition-new(root) { animation: page-in 0.5s 0.1s ease both; }
+::view-transition-group(project-cover) { animation-duration: 0.65s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); z-index: 10000; }
+::view-transition-old(project-cover), ::view-transition-new(project-cover) { height: 100%; width: 100%; object-fit: cover; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; } }
 ::view-transition-new(root) {
   z-index: 9999;
 }

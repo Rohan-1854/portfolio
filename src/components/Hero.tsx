@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, Download, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, Download, FileUser, Github, Linkedin, Mail } from 'lucide-react';
 import { profile } from '../data/profile';
 import { LeetCodeIcon } from './icons';
 import { Magnetic, useScramble } from './effects';
 import { themeColor } from '../lib/theme';
 import { animateWhileVisible } from '../lib/frame';
+import { quality } from '../lib/quality';
 import HeroEarth from './HeroEarth';
 
 /** Drop a video at public/hero.mp4 (and optionally public/hero-poster.jpg) and it
@@ -69,6 +70,7 @@ function ParticleField() {
         const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
         if (d < 140) { p.x += (dx / d) * 1.2; p.y += (dy / d) * 1.2; }
       }
+      if (quality() < 2 && pts.length > 45) pts.length = 45;
       for (let i = 0; i < pts.length; i++) {
         for (let j = i + 1; j < pts.length; j++) {
           const a = pts[i], b = pts[j];
@@ -201,12 +203,13 @@ export default function Hero({ ready }: { ready: boolean }) {
           initial={{ opacity: 0, y: 20 }}
           animate={ready ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="mt-10 flex flex-wrap items-center gap-3"
+          className="mt-10 flex max-w-xl flex-wrap items-center gap-3"
         >
           <Magnetic><a href="#projects" className="btn-primary">View my work</a></Magnetic>
           <a href={profile.resume} target="_blank" rel="noreferrer" className="btn-ghost">
             <Download size={16} /> Resume
           </a>
+          <a href="/recruiter" className="btn-ghost"><FileUser size={16} /> Recruiter view</a>
           <div className="ml-1 flex gap-2">
             {[
               { href: profile.socials.github, icon: <Github size={18} />, label: 'GitHub' },

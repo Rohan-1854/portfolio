@@ -1,59 +1,22 @@
-import { useEffect } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ExternalLink, Github, Mail } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowRight, ExternalLink, Github, Mail } from 'lucide-react';
 import { caseStudies, type CaseStudy } from '../data/caseStudies';
 import { projects } from '../data/projects';
 import { profile } from '../data/profile';
-import { initSmoothScroll } from '../lib/scroll';
-import Background from './Background';
-import Cursor from './Cursor';
+import PageShell, { H2, List } from './PageShell';
 import ProjectArt from './ProjectArt';
-import ThemeSwitcher from './ThemeSwitcher';
 import { Reveal } from './ui';
 
 const PARTS = [
   ['problem', 'The problem'], ['design', 'How it works'], ['risks', 'Risks'], ['decisions', 'Decisions'], ['broke', 'What broke'], ['result', 'Result'],
 ] as const;
 
-const H2 = ({ id, children }: { id: string; children: string }) => (
-  <h2 id={id} className="scroll-mt-28 font-display text-3xl font-semibold text-sand-50 md:text-4xl">{children}</h2>
-);
-
-const List = ({ items }: { items: string[] }) => (
-  <ul className="mt-5 space-y-3">
-    {items.map((t) => (
-      <li key={t} className="flex gap-3"><span className="mt-3 h-1 w-3 shrink-0 rounded-full bg-sand-400" />{t}</li>
-    ))}
-  </ul>
-);
-
 export default function CasePage({ study: s }: { study: CaseStudy }) {
   const project = projects.find((p) => p.title === s.project);
   const next = caseStudies[(caseStudies.indexOf(s) + 1) % caseStudies.length];
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
-
-  useEffect(() => initSmoothScroll(), []);
-  useEffect(() => { document.title = `${s.name} case study | ${profile.name}`; }, [s]);
 
   return (
-    <div id="top" className="grain relative">
-      <motion.div className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-sand-300 to-clay-400" style={{ scaleX: progress }} />
-      <Background />
-      <div aria-hidden className="vignette" />
-      <Cursor />
-
-      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
-        <nav className="glass-strong mx-auto flex max-w-5xl items-center justify-between rounded-full px-4 py-2.5 sm:px-5" aria-label="Main">
-          <a href="/#projects" className="flex items-center gap-2 text-sm text-sand-100 hover:text-sand-50"><ArrowLeft size={16} /> All projects</a>
-          <div className="flex items-center gap-2">
-            <ThemeSwitcher />
-            <a href="/#contact" className="rounded-full bg-sand-200 px-4 py-2 text-sm font-medium text-ink-900 transition hover:bg-sand-100">Hire me</a>
-          </div>
-        </nav>
-      </header>
-
-      <main className="mx-auto w-full max-w-6xl px-4 pb-24 pt-32 sm:px-6 md:pt-40">
+    <PageShell back={{ href: '/#projects', label: 'All projects' }}>
         <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
             <p className="font-mono text-sm text-sand-400">{s.name}</p>
@@ -66,9 +29,9 @@ export default function CasePage({ study: s }: { study: CaseStudy }) {
                 : <a href={`mailto:${profile.email}?subject=${encodeURIComponent(`${s.name} source code`)}`} className="btn-ghost"><Mail size={16} /> Ask to see the code</a>}
             </div>
           </motion.div>
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: 0.15 }} className={`glass relative aspect-[9/5] overflow-hidden rounded-3xl bg-gradient-to-br ${project?.accent ?? ''}`}>
+          <div style={{ viewTransitionName: 'project-cover' }} className={`glass relative aspect-[9/5] overflow-hidden rounded-3xl bg-gradient-to-br ${project?.accent ?? ''}`}>
             <ProjectArt title={s.project} />
-          </motion.div>
+          </div>
         </div>
 
         <dl className="mt-14 grid gap-6 border-y border-sand-200/15 py-8 sm:grid-cols-3">
@@ -164,7 +127,6 @@ export default function CasePage({ study: s }: { study: CaseStudy }) {
           </span>
           <ArrowRight className="shrink-0 text-sand-300 transition duration-300 group-hover:translate-x-2" size={28} />
         </a>
-      </main>
-    </div>
+    </PageShell>
   );
 }

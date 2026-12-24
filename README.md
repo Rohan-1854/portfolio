@@ -36,7 +36,7 @@ npm run build    # production build in dist/
 For the AI assistant, create `.env.local` with `GROQ_API_KEY=your_key` (free key at https://console.groq.com/keys).
 Without it the chatbot runs in offline "quick answers" mode.
 
-**Shared rate limit (optional):** set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in Vercel. Without them each server instance counts separately.
+**Shared rate limit and challenge leaderboard (optional):** set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in Vercel. Without them each server instance counts separately.
 
 **Security headers** are in `vercel.json`. If you load something from a new domain, add it to the Content-Security-Policy there. The dev server doesn't send these headers.
 
@@ -47,6 +47,7 @@ Without it the chatbot runs in offline "quick answers" mode.
 | Name, bio, stats, socials, experience, education, achievements, skills | `src/data/profile.ts` |
 | Projects | `src/data/projects.ts` |
 | Case studies (`/work/<slug>`) | `src/data/caseStudies.ts`, then `npm run og` for the link-preview images |
+| Security write-ups (`/writeups/<slug>`) | `src/data/writeups.ts` |
 | Certificates | `src/data/certificates.ts` |
 | Resume | `public/resume.pdf` |
 
@@ -57,6 +58,8 @@ The chatbot's knowledge is built from these files automatically (`src/data/knowl
 **Background video:** add `public/hero.mp4` (short, muted, under 5 MB) and it plays behind the hero. Otherwise only the animated particle network and the Earth are shown.
 
 **Earth imagery:** `public/earth` holds resized NASA Blue Marble and city-lights images, taken from the MIT-licensed [three-globe](https://github.com/vasturiano/three-globe) package.
+
+**Quality levels:** effects and resolution drop automatically on slow devices (`src/lib/quality.ts`). Add `?quality=0` to `?quality=3` to the address to test a level.
 
 **GitHub calendar:** set `SHOW_CONTRIBUTION_CALENDAR = false` in `src/components/GitHubActivity.tsx` to hide it.
 
@@ -69,6 +72,8 @@ Environment variable: `GROQ_API_KEY` (required for AI answers). `GITHUB_TOKEN` i
 
 | Route | Purpose |
 |---|---|
-| `POST /api/chat` | Streams AI answers. The key stays on the server; input is capped at 12 messages × 600 characters; 12 requests per minute per IP. |
+| `POST /api/chat` | Streams AI answers. The key stays on the server; only the visitor's last 6 questions are accepted; 10 requests per minute and 80 per day per visitor. |
+| `POST /api/flag` | Checks flags for `/challenge`. With Upstash connected it also keeps the leaderboard. |
+| `GET /api/notes` | Part of the challenge: **vulnerable on purpose**, fixed text only. |
 | `GET /api/leetcode` | Public LeetCode stats (cached 1 h) |
 | `GET /api/github` | Contribution calendar and repository stats (cached 1 h) |

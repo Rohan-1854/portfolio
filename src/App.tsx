@@ -68,7 +68,7 @@ export default function App() {
       <Cursor />
       <Navbar onOpenPalette={() => setPaletteOpen(true)} />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
-      <main>
+      <main tabIndex={-1} className="outline-none focus-visible:ring-0 focus-visible:ring-offset-0">
         <Hero ready={!loading} />
         <Interlude />
         <About />

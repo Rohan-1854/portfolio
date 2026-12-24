@@ -1,11 +1,12 @@
 // Vite plugin: search and link-preview tags. Fills <!--seo--> in index.html and,
-// on build, writes a page for each case study (dist/work/<slug>/index.html, so
+// on build, writes a file for every page in src/data/pages.ts (so
 // crawlers that don't run JavaScript still get the right title, description and
 // image), plus sitemap.xml and robots.txt.
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { caseStudies } from '../src/data/caseStudies';
+import { pages } from '../src/data/pages';
 import { profile } from '../src/data/profile';
 
 const SITE = 'https://rohan-raj.vercel.app';
@@ -45,24 +46,24 @@ export function sitePages(): Plugin {
       const file = path.join(outDir, 'index.html');
       if (!fs.existsSync(file)) return;
       const html = fs.readFileSync(file, 'utf8');
-      for (const c of caseStudies) {
-        const url = `${SITE}/work/${c.slug}`;
-        const title = `${c.name} case study | ${profile.name}`;
+      for (const p of pages) {
+        const url = SITE + p.path;
+        const headline = caseStudies.find((c) => p.path === `/work/${c.slug}`)?.headline ?? p.title;
         const seo = tags({
-          url, title, description: c.summary, image: `${SITE}/og/${c.slug}.jpg`, type: 'article',
-          data: { '@type': 'TechArticle', headline: c.headline, description: c.summary, url, author: person },
+          url, title: p.title, description: p.description, image: `${SITE}/og/${p.image ?? 'home'}.jpg`, type: p.article ? 'article' : 'website',
+          data: { '@type': p.article ? 'TechArticle' : 'WebPage', headline, description: p.description, url, author: person },
         });
         const page = html
-          .replace(/<title>.*?<\/title>/, () => `<title>${esc(title)}</title>`)
-          .replace(/(name="description" content=").*?"/, (_, a) => `${a}${esc(c.summary)}"`)
+          .replace(/<title>.*?<\/title>/, () => `<title>${esc(p.title)}</title>`)
+          .replace(/(name="description" content=").*?"/, (_, a) => `${a}${esc(p.description)}"`)
           .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, () => seo);
-        const dir = path.join(outDir, 'work', c.slug);
+        const dir = path.join(outDir, p.path);
         fs.mkdirSync(dir, { recursive: true });
         fs.writeFileSync(path.join(dir, 'index.html'), page);
       }
-      const urls = [`${SITE}/`, ...caseStudies.map((c) => `${SITE}/work/${c.slug}`)];
+      const urls = [`${SITE}/`, ...pages.map((p) => SITE + p.path)];
       fs.writeFileSync(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-      fs.writeFileSync(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+      fs.writeFileSync(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /backup/\n\nSitemap: ${SITE}/sitemap.xml\n`);
     },
   };
 }

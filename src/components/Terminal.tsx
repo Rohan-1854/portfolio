@@ -5,6 +5,7 @@ import { projects } from '../data/projects';
 import { certificates } from '../data/certificates';
 import { askRohan, type ChatMsg } from '../lib/askRohan';
 import RichText from './RichText';
+import { navigate } from '../lib/router';
 import { lockScroll, scrollToId } from '../lib/scroll';
 import { THEMES, setTheme, themeColor, type ThemeId } from '../lib/theme';
 
@@ -25,7 +26,7 @@ const SECTIONS = ['about', 'experience', 'projects', 'skills', 'certifications',
 const COMMANDS = [
   'help', 'whoami', 'about', 'ls', 'cat', 'cd', 'projects', 'project', 'certs', 'skills', 'experience', 'education',
   'contact', 'resume', 'github', 'linkedin', 'leetcode', 'email', 'ask', 'nmap', 'whois', 'ping', 'sudo', 'hack', 'matrix',
-  'history', 'date', 'echo', 'clear', 'exit', 'theme',
+  'history', 'date', 'echo', 'clear', 'exit', 'theme', 'recruiter', 'writeups', 'challenge', 'security',
 ];
 
 const Dim = ({ children }: { children: ReactNode }) => <span className="text-sand-400/70">{children}</span>;
@@ -153,7 +154,7 @@ export default function Terminal() {
               ['skills', 'tech stack'], ['experience', 'work history'], ['education', 'education'],
               ['ask <question>', 'ask my AI assistant anything'], ['nmap rohan.dev', 'scan me 👀'], ['whois rohan', 'domain info'],
               ['cd <section>', 'jump to a section of the site'], ['resume', 'open my resume'], ['github · linkedin · leetcode · email', 'profile links'],
-              ['sudo hire-rohan', 'you know you want to'], ['theme [name]', 'switch theme: ' + THEMES.map((t) => t.id).join(', ')], ['matrix · hack', 'fun'], ['history · clear · exit', 'shell stuff'],
+              ['sudo hire-rohan', 'you know you want to'], ['theme [name]', 'switch theme: ' + THEMES.map((t) => t.id).join(', ')], ['challenge', 'five flags to find 🚩'], ['recruiter · writeups · security', 'other pages'], ['matrix · hack', 'fun'], ['history · clear · exit', 'shell stuff'],
             ].map(([c, d]) => (
               <Fragment key={c}><Ok>{c}</Ok><Dim>{d}</Dim></Fragment>
             ))}
@@ -192,7 +193,7 @@ export default function Terminal() {
             await sleep(700);
             print(<Dim>...bypassing with CTF skills...</Dim>);
             await sleep(900);
-            print(<span>🚩 <Ok>FLAG{'{'}y0u_f0und_m3_n0w_h1r3_m3{'}'}</Ok> <Dim>(well done, now try <Ok>sudo hire-rohan</Ok>)</Dim></span>);
+            print(<span>🚩 <Ok>FLAG{'{'}y0u_f0und_m3_n0w_h1r3_m3{'}'}</Ok> <Dim>(submit it on the <Ok>challenge</Ok> page, or try <Ok>sudo hire-rohan</Ok>)</Dim></span>);
             setBusy(false);
             break;
           case '': print(<Err>cat: missing file operand</Err>); break;
@@ -281,7 +282,7 @@ export default function Terminal() {
         const ports = [
           ['22/tcp', 'open', 'ssh', 'Linux · Bash · Git'],
           ['80/tcp', 'open', 'http', 'React · Tailwind CSS · HTML/CSS'],
-          ['443/tcp', 'open', 'https', 'Next.js 14 · TypeScript · TLS/HSTS'],
+          ['443/tcp', 'open', 'https', 'Next.js · TypeScript · TLS/HSTS'],
           ['3000/tcp', 'open', 'node', 'Node.js · Express · JWT · SSE'],
           ['5000/tcp', 'open', 'flask', 'Python · Flask · bcrypt · AES'],
           ['8000/tcp', 'open', 'laravel', 'PHP 8.2 · Laravel 12'],
@@ -349,6 +350,7 @@ export default function Terminal() {
         setBusy(false);
         break;
       }
+      case 'recruiter': case 'writeups': case 'challenge': case 'security': navigate(`/${cmd.toLowerCase()}`); break;
       case 'matrix': setMatrix(true); break;
       case 'theme': {
         const t = THEMES.find((x) => x.id === arg.toLowerCase());

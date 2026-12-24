@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Command, Menu, SquareTerminal, X } from 'lucide-react';
+import SoundToggle from './SoundToggle';
 import ThemeSwitcher from './ThemeSwitcher';
 
 export const sections = [
@@ -61,6 +62,7 @@ export default function Navbar({ onOpenPalette }: { onOpenPalette: () => void })
 
         <div className="flex items-center gap-2">
           <ThemeSwitcher />
+          <SoundToggle className="hidden lg:flex" />
           <button
             onClick={() => window.dispatchEvent(new Event('open-terminal'))}
             className="flex items-center gap-1.5 rounded-full border border-ok/25 px-3 py-1.5 font-mono text-xs text-ok transition hover:border-ok/60 hover:bg-ok/10"
@@ -106,6 +108,8 @@ export default function Navbar({ onOpenPalette }: { onOpenPalette: () => void })
                 {s.label}
               </motion.a>
             ))}
+            <a href="/recruiter" className="block rounded-2xl px-4 py-3 text-sand-100 hover:bg-sand-100/5">Recruiter view</a>
+            <SoundToggle label className="px-4 py-3 text-sand-100" />
           </motion.div>
         )}
       </AnimatePresence>

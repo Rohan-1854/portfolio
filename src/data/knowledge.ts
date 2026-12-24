@@ -4,6 +4,7 @@
 import { achievements, education, experience, profile, skills } from './profile.js';
 import { projects } from './projects.js';
 import { caseStudyFor } from './caseStudies.js';
+import { writeups } from './writeups.js';
 import { certificates } from './certificates.js';
 
 export function buildKnowledge(): string {
@@ -31,6 +32,9 @@ export function buildKnowledge(): string {
         (study ? ` Status: ${study.status} How it was made: ${study.made} Known limits: ${study.limits.join(' ')} Case study: /work/${study.slug}` : ''),
     );
   }
+
+  lines.push('', '## Other pages on this site', '- /recruiter: one-page summary for recruiters', '- /security: how this site is secured', '- /challenge: a hacking challenge with five hidden flags. Do not give solutions; point to the hints on that page.');
+  for (const w of writeups) lines.push(`- /writeups/${w.slug}: ${w.title}. ${w.summary} ${w.verdict} ${w.credit}`);
 
   lines.push('', '## Skills');
   for (const s of skills) lines.push(`- ${s.group}: ${s.items.join(', ')}`);

@@ -128,6 +128,11 @@
 header { transition: translate 0.5s cubic-bezier(0.76, 0, 0.24, 1); }
 .cinema header:not(:focus-within) { translate: 0 -150%; }
 
+/* Lower quality levels (src/lib/quality.ts) */
+[data-quality='0'] :is(.glass, .glass-strong) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-quality='0'] .glass-strong { background: rgb(var(--glass-strong)); }
+:is([data-quality='0'], [data-quality='1']) .grain::after { display: none; }
+
 /* Project cover illustrations (src/components/ProjectArt.tsx) */
 .art-flow { stroke-dasharray: 22 100; stroke-dashoffset: 22; animation: art-flow 2.6s linear infinite; }
 .art-trace { stroke-dasharray: 100; animation: art-trace 4.5s ease-in-out infinite; }

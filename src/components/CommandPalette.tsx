@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Download, Github, Linkedin, Mail, MessageCircle, Search, SquareTerminal } from 'lucide-react';
+import { ArrowRight, Download, FileText, Github, Linkedin, Mail, MessageCircle, Search, SquareTerminal, Volume2 } from 'lucide-react';
 import { sections } from './Navbar';
 import { profile } from '../data/profile';
+import { pages } from '../data/pages';
+import { navigate } from '../lib/router';
 import { scrollToId } from '../lib/scroll';
+import { toggleSound } from '../lib/sound';
 import { THEMES, setTheme } from '../lib/theme';
 
 type Item = { label: string; hint: string; icon: JSX.Element; run: () => void };
@@ -21,6 +24,8 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
         icon: <ArrowRight size={15} />,
         run: () => scrollToId(s.id),
       })),
+      ...pages.map((p) => ({ label: p.title.split(' | ')[0], hint: 'Page', icon: <FileText size={15} />, run: () => navigate(p.path) })),
+      { label: 'Sound on or off', hint: 'Audio', icon: <Volume2 size={15} />, run: toggleSound },
       { label: 'Open hacker terminal', hint: '~', icon: <SquareTerminal size={15} />, run: () => window.dispatchEvent(new Event('open-terminal')) },
       { label: 'Ask the AI about Rohan', hint: 'AI', icon: <MessageCircle size={15} />, run: () => window.dispatchEvent(new Event('open-chat')) },
       ...THEMES.map((t) => ({ label: `Theme: ${t.name}`, hint: t.tagline, icon: <span className="block h-3.5 w-3.5 rounded-full" style={{ background: `linear-gradient(135deg, ${t.swatch[1]}, ${t.swatch[2]})` }} />, run: () => setTheme(t.id) })),

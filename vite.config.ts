@@ -5,7 +5,7 @@ import { sitePages } from './scripts/site-pages';
 // Runs the functions in api/ during `npm run dev`, so they work locally the
 // same way they do on Vercel (/api/chat -> api/chat.ts, exported GET/POST).
 // Put secrets such as GROQ_API_KEY in a .env.local file.
-const ROUTES = ['chat', 'leetcode', 'github'];
+const ROUTES = ['chat', 'leetcode', 'github', 'flag', 'notes'];
 
 function devApi(): Plugin {
   return {
@@ -23,7 +23,7 @@ function devApi(): Plugin {
           }
           const chunks: Buffer[] = [];
           for await (const c of req) chunks.push(c as Buffer);
-          const request = new Request(`http://localhost/api/${name}`, {
+          const request = new Request(new URL(req.originalUrl ?? '/', 'http://localhost'), {
             method: req.method,
             headers: Object.entries(req.headers).filter((h): h is [string, string] => typeof h[1] === 'string'),
             body: req.method === 'POST' ? Buffer.concat(chunks) : undefined,
