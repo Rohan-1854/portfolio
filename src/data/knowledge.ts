@@ -3,6 +3,7 @@
 // always knows exactly what the site shows, with nothing to keep in sync.
 import { achievements, education, experience, profile, skills } from './profile.js';
 import { projects } from './projects.js';
+import { caseStudyFor } from './caseStudies.js';
 import { certificates } from './certificates.js';
 
 export function buildKnowledge(): string {
@@ -22,10 +23,12 @@ export function buildKnowledge(): string {
 
   lines.push('', '## Projects');
   for (const p of projects) {
+    const study = caseStudyFor(p.title);
     lines.push(
       `- ${p.title} (${p.date}; ${p.tags.join(', ')}): ${p.blurb} ${p.points.join(' ')} Stack: ${p.stack.join(', ')}.` +
         (p.github ? ` Code: ${p.github}.` : ' Code is private; available on request.') +
-        (p.live ? ` Live: ${p.live}.` : ''),
+        (p.live ? ` Live: ${p.live}.` : '') +
+        (study ? ` Status: ${study.status} How it was made: ${study.made} Known limits: ${study.limits.join(' ')} Case study: /work/${study.slug}` : ''),
     );
   }
 

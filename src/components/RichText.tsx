@@ -3,10 +3,10 @@ import { Fragment, type ReactNode } from 'react';
 // Tiny, safe renderer for chatbot answers: **bold**, "- " bullets and links.
 // Builds React elements (never innerHTML), so model output can't inject markup.
 function inline(text: string): ReactNode[] {
-  const parts = text.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+|\/certificates\/[^\s)]+)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+|\/(?:certificates|work)\/[^\s)]+)/g);
   return parts.map((p, i) => {
     if (p.startsWith('**') && p.endsWith('**')) return <strong key={i} className="font-semibold text-sand-50">{p.slice(2, -2)}</strong>;
-    if (/^(https?:\/\/|\/certificates\/)/.test(p)) {
+    if (/^(https?:\/\/|\/certificates\/|\/work\/)/.test(p)) {
       const clean = p.replace(/[.,]+$/, '');
       return (
         <Fragment key={i}>

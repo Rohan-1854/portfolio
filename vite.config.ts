@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { sitePages } from './scripts/site-pages';
 
 // Runs the functions in api/ during `npm run dev`, so they work locally the
 // same way they do on Vercel (/api/chat -> api/chat.ts, exported GET/POST).
@@ -24,7 +25,7 @@ function devApi(): Plugin {
           for await (const c of req) chunks.push(c as Buffer);
           const request = new Request(`http://localhost/api/${name}`, {
             method: req.method,
-            headers: { 'content-type': String(req.headers['content-type'] ?? '') },
+            headers: Object.entries(req.headers).filter((h): h is [string, string] => typeof h[1] === 'string'),
             body: req.method === 'POST' ? Buffer.concat(chunks) : undefined,
           });
           const response: Response = await handler(request);
@@ -52,5 +53,5 @@ function devApi(): Plugin {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   if (env.GROQ_API_KEY) process.env.GROQ_API_KEY = env.GROQ_API_KEY;
-  return { plugins: [react(), devApi()] };
+  return { plugins: [react(), devApi(), sitePages()] };
 });

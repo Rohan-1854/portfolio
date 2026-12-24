@@ -1,9 +1,11 @@
 import { useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, Github, Star } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ExternalLink, Github, Star } from 'lucide-react';
 import { projects, type Project } from '../data/projects';
+import { caseStudyFor } from '../data/caseStudies';
 import { Reveal, SectionHeading } from './ui';
 import Modal from './Modal';
+import ProjectArt from './ProjectArt';
 import GitHubActivity from './GitHubActivity';
 
 const filters = ['All', 'AI', 'Full-Stack', 'Security', 'Backend', 'Frontend', 'Python'] as const;
@@ -43,9 +45,7 @@ function TiltCard({ p, index, onOpen }: { p: Project; index: number; onOpen: () 
         style={{ background: useTransform([glowX, glowY], ([x, y]) => `radial-gradient(400px circle at ${x} ${y}, rgb(var(--sand-200) / 0.12), transparent 50%)`) }}
       />
       <div className={`relative h-40 overflow-hidden bg-gradient-to-br ${p.accent}`}>
-        <span className="absolute -bottom-6 right-3 font-display text-[7rem] font-semibold leading-none text-sand-50/10 transition duration-700 group-hover:-translate-y-2 group-hover:text-sand-50/20">
-          {String(index + 1).padStart(2, '0')}
-        </span>
+        <ProjectArt title={p.title} />
         <div className="absolute left-5 top-5 flex flex-wrap gap-1.5">
           {p.tags.map((t) => <span key={t} className="rounded-full bg-ink-900/60 px-2.5 py-1 font-mono text-[10px] text-sand-200 backdrop-blur">{t}</span>)}
         </div>
@@ -75,9 +75,11 @@ export default function Projects() {
   const [open, setOpen] = useState<Project | null>(null);
   const list = filter === 'All' ? projects : projects.filter((p) => p.tags.includes(filter));
 
+  const study = open && caseStudyFor(open.title);
+
   return (
     <section id="projects" className="section">
-      <SectionHeading eyebrow="03 · Projects" title={<>Things I've <span className="text-gradient italic">built</span></>} sub="AI agents, security-focused platforms and tools. Click a card for the details." />
+      <SectionHeading eyebrow="03 · Projects" title={<>Things I've <span className="text-gradient italic">built</span></>} sub="AI agents, security-focused platforms and tools. Click a card for the details; Aegis, Campus Lost & Found and Ledger also have full case studies." />
 
       <Reveal className="mb-10 flex flex-wrap gap-2">
         {filters.map((f) => (
@@ -103,8 +105,8 @@ export default function Projects() {
       <Modal open={!!open} onClose={() => setOpen(null)}>
         {open && (
           <div>
-            <div className={`h-36 bg-gradient-to-br ${open.accent}`} />
-            <div className="-mt-10 p-7 sm:p-9">
+            <div className={`relative h-44 bg-gradient-to-br ${open.accent}`}><ProjectArt title={open.title} /></div>
+            <div className="p-7 sm:p-9">
               <p className="font-mono text-xs text-sand-400">{open.date}</p>
               <h3 className="mt-2 font-display text-3xl text-sand-50">{open.title}</h3>
               <p className="mt-3 text-sand-200/80">{open.blurb}</p>
@@ -115,7 +117,8 @@ export default function Projects() {
               </ul>
               <div className="mt-6 flex flex-wrap gap-2">{open.stack.map((s) => <span key={s} className="chip">{s}</span>)}</div>
               <div className="mt-8 flex flex-wrap gap-3">
-                {open.github && <a href={open.github} target="_blank" rel="noreferrer" className="btn-primary"><Github size={16} /> Source code</a>}
+                {study && <a href={`/work/${study.slug}`} className="btn-primary"><ArrowRight size={16} /> Read the case study</a>}
+                {open.github && <a href={open.github} target="_blank" rel="noreferrer" className={study ? 'btn-ghost' : 'btn-primary'}><Github size={16} /> Source code</a>}
                 {open.live && <a href={open.live} target="_blank" rel="noreferrer" className="btn-ghost"><ExternalLink size={16} /> Live demo</a>}
                 {!open.github && !open.live && <span className="text-sm text-sand-400">Source available on request.</span>}
               </div>

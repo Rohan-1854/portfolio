@@ -1,9 +1,9 @@
 export type ThemeId = 'sand' | 'cream' | 'matrix' | 'aurora' | 'synthwave' | 'nord' | 'catppuccin' | 'dracula' | 'tokyo' | 'gruvbox' | 'brutal';
 
 export const THEMES: { id: ThemeId; name: string; tagline: string; swatch: [string, string, string] }[] = [
+  { id: 'cream', name: 'Cream', tagline: 'Light mode', swatch: ['#f5efe4', '#68523a', '#b85c3a'] },
   { id: 'nord', name: 'Nord Snow', tagline: 'Arctic light · clean sans', swatch: ['#e5e9f0', '#5e81ac', '#bf616a'] },
   { id: 'sand', name: 'Sand', tagline: 'Beige & charcoal', swatch: ['#161616', '#d9c6a5', '#d08a6a'] },
-  { id: 'cream', name: 'Cream', tagline: 'Light mode', swatch: ['#f5efe4', '#68523a', '#b85c3a'] },
   { id: 'matrix', name: 'Matrix', tagline: 'Hacker green', swatch: ['#050b08', '#5cf096', '#00e5ff'] },
   { id: 'aurora', name: 'Aurora', tagline: 'Purple & cyan', swatch: ['#0b091c', '#b2a0ff', '#38dcf0'] },
   { id: 'synthwave', name: 'Synthwave', tagline: 'Sunset neon', swatch: ['#140a1c', '#ffb28c', '#ff54b0'] },
@@ -18,7 +18,7 @@ const KEY = 'theme';
 
 export function currentTheme(): ThemeId {
   const t = document.documentElement.dataset.theme as ThemeId | undefined;
-  return t && THEMES.some((x) => x.id === t) ? t : 'nord';
+  return t && THEMES.some((x) => x.id === t) ? t : 'cream';
 }
 
 /** Reads a theme color as "rgb(r g b / a)" for canvas drawing. */

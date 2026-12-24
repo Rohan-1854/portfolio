@@ -5,6 +5,8 @@ import { profile } from '../data/profile';
 import { LeetCodeIcon } from './icons';
 import { Magnetic, useScramble } from './effects';
 import { themeColor } from '../lib/theme';
+import { animateWhileVisible } from '../lib/frame';
+import HeroEarth from './HeroEarth';
 
 /** Drop a video at public/hero.mp4 (and optionally public/hero-poster.jpg) and it
  *  plays behind the hero. Without it, an animated particle network is shown. */
@@ -36,8 +38,7 @@ function ParticleField() {
   useEffect(() => {
     const canvas = ref.current!;
     const ctx = canvas.getContext('2d')!;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w = 0, h = 0, raf = 0;
+    let w = 0, h = 0;
     const mouse = { x: -9999, y: -9999 };
     let line = '', dot = '';
     const readColors = () => {
@@ -83,17 +84,17 @@ function ParticleField() {
         ctx.fillStyle = dot;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       }
-      if (!reduce) raf = requestAnimationFrame(draw);
     };
     const onMove = (e: MouseEvent) => {
       const r = canvas.getBoundingClientRect();
       mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
     };
-    resize(); draw();
+    resize();
     window.addEventListener('resize', resize);
+    const stop = animateWhileVisible(canvas, draw);
     window.addEventListener('mousemove', onMove);
     return () => {
-      cancelAnimationFrame(raf);
+      stop();
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('themechange', readColors);
@@ -123,7 +124,7 @@ export default function Hero({ ready }: { ready: boolean }) {
   return (
     <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden">
       {/* Background media */}
-      <motion.div className="absolute inset-0" style={{ scale }}>
+      <motion.div className="absolute inset-0 [mask-image:linear-gradient(black_70%,transparent)]" style={{ scale }}>
         {hasVideo && (
           <video
             className="absolute inset-0 h-full w-full object-cover opacity-40"
@@ -141,6 +142,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         <div className="absolute inset-0 bg-gradient-to-b from-ink-900/30 via-ink-900/50 to-ink-900" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_40%,rgb(var(--sand-400)/0.18),transparent_60%)]" />
       </motion.div>
+      <HeroEarth ready={ready} />
 
       <motion.div style={{ y, opacity }} className="relative mx-auto w-full max-w-6xl px-4 pt-24 sm:px-6">
         <motion.div

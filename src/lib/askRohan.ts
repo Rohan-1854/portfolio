@@ -10,10 +10,11 @@ export async function askRohan(history: ChatMsg[], onToken: (t: string) => void,
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ messages: history }),
+      // only the visitor's questions: the server doesn't accept earlier answers from a browser
+      body: JSON.stringify({ questions: history.filter((m) => m.role === 'user').slice(-6).map((m) => m.content) }),
       signal,
     });
-    if (res.status === 429) {
+    if (res.status === 429 || res.status === 413) {
       const { error } = await res.json();
       onToken(error);
       return 'ai';

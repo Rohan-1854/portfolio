@@ -22,7 +22,7 @@ export const profile = {
   ],
   stats: [
     { value: 300, suffix: '+', label: 'LeetCode problems' },
-    { value: 8, suffix: '', label: 'Projects shipped' },
+    { value: 7, suffix: '', label: 'Projects built' },
     { value: 26, suffix: '', label: 'Certificates' },
     { value: 2, suffix: '', label: 'Internships' },
   ],

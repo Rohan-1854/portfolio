@@ -13,7 +13,7 @@ Glass UI in beige and dark grey, with animations throughout.
 
 ## Features
 
-- **"Ask Rohan" AI assistant**: a chatbot (Groq, GPT-OSS 120B) that answers questions about my work, grounded only in this site's data. It refuses off-topic requests and has a server-side rate limit. If the AI is unavailable, it falls back to offline keyword answers.
+- **"Ask Rohan" AI assistant**: a chatbot (Groq, GPT-OSS 120B) that answers questions about my work, grounded only in this site's data. It refuses off-topic requests, accepts only the visitor's own questions, blocks other sites and is rate limited on the server. If the AI is unavailable, it falls back to offline keyword answers.
 - **Interactive hacker terminal**: press <kbd>~</kbd>. Try `help`, `nmap rohan.dev`, `cat .secrets`, `ask <question>`, `sudo hire-rohan`.
 - **Live stats**: LeetCode (solved by difficulty, rank, streak) and GitHub (contribution calendar, languages, recent repos), fetched by serverless functions and cached for an hour.
 - **26 certifications** with real thumbnails, category filters and a viewer that opens the original PDF and verify links.
@@ -36,12 +36,17 @@ npm run build    # production build in dist/
 For the AI assistant, create `.env.local` with `GROQ_API_KEY=your_key` (free key at https://console.groq.com/keys).
 Without it the chatbot runs in offline "quick answers" mode.
 
+**Shared rate limit (optional):** set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in Vercel. Without them each server instance counts separately.
+
+**Security headers** are in `vercel.json`. If you load something from a new domain, add it to the Content-Security-Policy there. The dev server doesn't send these headers.
+
 ## Update the content
 
 | What | File |
 |---|---|
 | Name, bio, stats, socials, experience, education, achievements, skills | `src/data/profile.ts` |
 | Projects | `src/data/projects.ts` |
+| Case studies (`/work/<slug>`) | `src/data/caseStudies.ts`, then `npm run og` for the link-preview images |
 | Certificates | `src/data/certificates.ts` |
 | Resume | `public/resume.pdf` |
 
@@ -49,7 +54,9 @@ The chatbot's knowledge is built from these files automatically (`src/data/knowl
 
 **Adding a certificate:** put the PDF in your certificates folder, run `npm run certs -- "C:/path/to/Certificates"` (copies PDFs to `public/certificates/` and makes `.webp` thumbnails), then add an entry in `src/data/certificates.ts`.
 
-**Background video:** add `public/hero.mp4` (short, muted, under 5 MB) and it plays behind the hero. Otherwise an animated particle network is shown.
+**Background video:** add `public/hero.mp4` (short, muted, under 5 MB) and it plays behind the hero. Otherwise only the animated particle network and the Earth are shown.
+
+**Earth imagery:** `public/earth` holds resized NASA Blue Marble and city-lights images, taken from the MIT-licensed [three-globe](https://github.com/vasturiano/three-globe) package.
 
 **GitHub calendar:** set `SHOW_CONTRIBUTION_CALENDAR = false` in `src/components/GitHubActivity.tsx` to hide it.
 

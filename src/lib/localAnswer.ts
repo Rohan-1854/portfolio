@@ -30,7 +30,7 @@ export function localAnswer(question: string): string {
     return experience.map((e) => `- **${e.role}**, ${e.org} (${e.period}): ${e.points[0]}`).join('\n');
   }
   if (has(q, 'ai', 'llm', 'agent', 'langgraph', 'rag', 'machine')) {
-    return `Rohan builds AI agents: **Ledger** is a 7-node LangGraph.js pipeline that grounds Llama 3.3 70B in live financial data using RAG. He also worked as an AI Trainer at Outlier (LLM evaluation, RLHF) and holds Oracle OCI AI Foundations and Data Science certifications.`;
+    return `Rohan builds AI agents: **Ledger** is a 7-node LangGraph.js pipeline that grounds its answers in live financial data. He also worked as an AI Trainer at Outlier (LLM evaluation, RLHF) and holds Oracle OCI AI Foundations and Data Science certifications.`;
   }
   if (has(q, 'skill', 'stack', 'tech', 'language', 'know')) {
     return skills.filter((s) => s.group !== 'Soft skills').map((s) => `- **${s.group}**: ${s.items.join(', ')}`).join('\n');

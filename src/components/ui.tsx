@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { ScrambleText } from './effects';
 
 export const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
+  hidden: { opacity: 0, y: 50, rotateX: 14, transformPerspective: 1000 },
+  show: { opacity: 1, y: 0, rotateX: 0, transformPerspective: 1000, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] }, transitionEnd: { transformPerspective: 0 } }, // back to a flat layer, so text stays crisp
 };
 
 export function Reveal({ children, delay = 0, ...rest }: { children: ReactNode; delay?: number } & HTMLMotionProps<'div'>) {
@@ -25,7 +25,16 @@ export function SectionHeading({ eyebrow, title, sub }: { eyebrow: string; title
   return (
     <Reveal className="mb-14 max-w-2xl">
       <p className="eyebrow"><ScrambleText text={eyebrow} /></p>
-      <h2 className="heading">{title}</h2>
+      {/* the title starts small and moves in; no blur, so it can always be read */}
+      <motion.h2
+        className="heading origin-left"
+        initial={{ scale: 0.92 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {title}
+      </motion.h2>
       {sub && <p className="mt-4 text-base leading-relaxed text-sand-200/70">{sub}</p>}
     </Reveal>
   );

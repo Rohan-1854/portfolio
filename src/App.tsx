@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import Loader from './components/Loader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Interlude from './components/Interlude';
 import About from './components/About';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
@@ -18,8 +19,13 @@ import ChatWidget from './components/ChatWidget';
 import Terminal from './components/Terminal';
 import { initSmoothScroll } from './lib/scroll';
 
+function introSeen() {
+  try { return sessionStorage.getItem('intro') === '1'; } catch { return false; }
+}
+
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  // the opening titles play once per visit, and not when arriving at a section
+  const [loading, setLoading] = useState(() => !location.hash && !introSeen());
   const [paletteOpen, setPaletteOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
@@ -27,8 +33,16 @@ export default function App() {
   useEffect(() => initSmoothScroll(), []);
 
   useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 1900);
+    const t = setTimeout(() => {
+      setLoading(false);
+      try { sessionStorage.setItem('intro', '1'); } catch { /* storage unavailable */ }
+    }, 1900);
     return () => clearTimeout(t);
+  }, []);
+
+  // /#projects from another page: the section only exists once React has rendered
+  useEffect(() => {
+    if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
   }, []);
 
   useEffect(() => {
@@ -50,11 +64,13 @@ export default function App() {
         style={{ scaleX: progress }}
       />
       <Background />
+      <div aria-hidden className="vignette" />
       <Cursor />
       <Navbar onOpenPalette={() => setPaletteOpen(true)} />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <main>
         <Hero ready={!loading} />
+        <Interlude />
         <About />
         <Experience />
         <Projects />

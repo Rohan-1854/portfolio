@@ -113,3 +113,31 @@
   80% { transform: translate(1px, -1px) skewX(-2deg); filter: drop-shadow(-2px 0 rgb(var(--easy))); }
   100% { transform: translate(0); filter: none; }
 }
+
+/* Lens vignette over the whole page */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  background: radial-gradient(ellipse 85% 85% at center, transparent 62%, rgb(var(--shadow) / 0.2) 100%);
+}
+[data-theme='brutal'] .vignette, .cinema .vignette { display: none; }
+
+/* Navbar slides away during the pinned scroll scene, unless it has focus */
+header { transition: translate 0.5s cubic-bezier(0.76, 0, 0.24, 1); }
+.cinema header:not(:focus-within) { translate: 0 -150%; }
+
+/* Project cover illustrations (src/components/ProjectArt.tsx) */
+.art-flow { stroke-dasharray: 22 100; stroke-dashoffset: 22; animation: art-flow 2.6s linear infinite; }
+.art-trace { stroke-dasharray: 100; animation: art-trace 4.5s ease-in-out infinite; }
+.art-pulse { animation: art-pulse 2.6s ease-in-out infinite; }
+.art-bob { animation: art-bob 1.2s ease-in-out infinite; }
+.art-bar { transform-box: fill-box; transform-origin: bottom; animation: art-bar 3s ease-in-out infinite; }
+.art-spin { transform-origin: 248px 102px; animation: art-spin 5s linear infinite; }
+@keyframes art-flow { to { stroke-dashoffset: -100; } }
+@keyframes art-trace { 0% { stroke-dashoffset: 100; } 60%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes art-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes art-bob { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+@keyframes art-bar { 0%, 100% { transform: scaleY(0.35); } 40% { transform: scaleY(1); } 70% { transform: scaleY(0.6); } }
+@keyframes art-spin { to { transform: rotate(360deg); } }
