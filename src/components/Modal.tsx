@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { lockScroll } from '../lib/scroll';
 
-export default function Modal({ open, onClose, children, wide }: { open: boolean; onClose: () => void; children: ReactNode; wide?: boolean }) {
+export default function Modal({ open, onClose, children, wide, narrow, label }: { open: boolean; onClose: () => void; children: ReactNode; wide?: boolean; narrow?: boolean; label?: string }) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -19,7 +19,7 @@ export default function Modal({ open, onClose, children, wide }: { open: boolean
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[85] flex items-center justify-center bg-ink-950/70 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[96] flex items-center justify-center bg-ink-950/70 p-4 backdrop-blur-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -28,8 +28,9 @@ export default function Modal({ open, onClose, children, wide }: { open: boolean
           <motion.div
             role="dialog"
             aria-modal="true"
+            aria-label={label}
             data-lenis-prevent
-            className={`glass-strong relative max-h-[90vh] w-full overflow-y-auto rounded-3xl ${wide ? 'max-w-5xl' : 'max-w-2xl'}`}
+            className={`glass-strong relative max-h-[90vh] w-full overflow-y-auto rounded-3xl ${wide ? 'max-w-5xl' : narrow ? 'max-w-md' : 'max-w-2xl'}`}
             initial={{ y: 40, scale: 0.96, opacity: 0 }}
             animate={{ y: 0, scale: 1, opacity: 1 }}
             exit={{ y: 40, scale: 0.96, opacity: 0 }}

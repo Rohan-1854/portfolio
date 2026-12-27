@@ -2,6 +2,7 @@ import './lib/quality';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import EmailDialog from './components/EmailDialog';
 import { caseStudies } from './data/caseStudies';
 import { writeups } from './data/writeups';
 import { initRouter, usePath } from './lib/router';
@@ -43,5 +44,5 @@ function Page() {
 }
 
 fetchPage(location.pathname).catch(console.error).finally(() => {
-  ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><Page /></React.StrictMode>);
+  ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><Page /><EmailDialog /></React.StrictMode>);
 });

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Download, FileText, Github, Linkedin, Mail, MessageCircle, Search, SquareTerminal, Volume2 } from 'lucide-react';
+import { openEmail } from './EmailDialog';
 import { sections } from './Navbar';
 import { profile } from '../data/profile';
 import { pages } from '../data/pages';
@@ -33,7 +34,7 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
       { label: 'Open GitHub', hint: 'Link', icon: <Github size={15} />, run: () => window.open(profile.socials.github, '_blank') },
       { label: 'Open LinkedIn', hint: 'Link', icon: <Linkedin size={15} />, run: () => window.open(profile.socials.linkedin, '_blank') },
       { label: 'Open LeetCode', hint: 'Link', icon: <ArrowRight size={15} />, run: () => window.open(profile.socials.leetcode, '_blank') },
-      { label: 'Send an email', hint: 'Email', icon: <Mail size={15} />, run: () => (window.location.href = `mailto:${profile.email}`) },
+      { label: 'Send an email', hint: 'Email', icon: <Mail size={15} />, run: () => openEmail() },
     ],
     [],
   );

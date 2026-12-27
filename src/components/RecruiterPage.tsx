@@ -30,7 +30,7 @@ export default function RecruiterPage() {
           <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="btn-ghost"><Linkedin size={16} /> LinkedIn</a>
           <a href={profile.socials.github} target="_blank" rel="noreferrer" className="btn-ghost"><Github size={16} /> GitHub</a>
         </div>
-        <p className="mt-4 text-sm">{profile.email}</p>
+        <p className="mt-4 text-sm"><a href={`mailto:${profile.email}`} className="tap underline-offset-4 hover:underline">{profile.email}</a></p>
 
         <section className="mt-14">
           <H2>Top projects</H2>

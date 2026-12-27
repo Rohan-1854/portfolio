@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Copy, Github, Linkedin, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Github, Linkedin, Mail, Send } from 'lucide-react';
 import { profile } from '../data/profile';
+import { openEmail } from './EmailDialog';
 import { Reveal } from './ui';
 import { LeetCodeIcon } from './icons';
 import { ScrambleText } from './effects';
@@ -9,28 +10,15 @@ import { ScrambleText } from './effects';
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sent, setSent] = useState(false);
-  const [copied, setCopied] = useState(false);
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
   const valid = form.name.trim() && emailOk && form.message.trim().length >= 10;
 
-  // No backend needed: opens the visitor's email app with the message filled in.
+  // No backend needed: asks how to send, then opens Gmail or the email app with the message filled in.
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!valid) return;
-    const subject = encodeURIComponent(`Portfolio enquiry from ${form.name}`);
-    const body = encodeURIComponent(`${form.message}\n\n${form.name}\n${form.email}`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    openEmail({ subject: `Portfolio enquiry from ${form.name}`, body: `${form.message}\n\n${form.name}\n${form.email}` });
     setSent(true);
-  };
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      /* clipboard unavailable */
-    }
   };
 
   const field = 'w-full rounded-2xl border border-sand-200/10 bg-ink-900/50 px-4 py-3.5 text-sand-50 placeholder:text-sand-300/35 transition focus:border-sand-300/50 focus:bg-ink-900/70 focus:outline-none';
@@ -45,14 +33,14 @@ export default function Contact() {
             I'm looking for internships and full-time roles in full-stack, AI and security engineering. My inbox is always open.
           </p>
 
-          <button onClick={copy} className="glass mt-10 flex w-full max-w-md items-center gap-4 rounded-2xl p-4 text-left transition hover:border-sand-300/30">
+          <a href={`mailto:${profile.email}`} className="glass mt-10 flex w-full max-w-md items-center gap-4 rounded-2xl p-4 text-left transition hover:border-sand-300/30">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sand-200 text-ink-900"><Mail size={18} /></span>
             <span className="flex-1">
               <span className="block text-xs text-sand-400">Email</span>
               <span className="text-sand-50">{profile.email}</span>
             </span>
-            {copied ? <Check size={16} className="text-ok" /> : <Copy size={16} className="text-sand-400" />}
-          </button>
+            <ArrowUpRight size={16} className="text-sand-400" />
+          </a>
 
           <div className="mt-4 flex flex-wrap gap-3">
             <a href={profile.socials.github} target="_blank" rel="noreferrer" className="btn-ghost"><Github size={16} /> GitHub</a>
@@ -69,8 +57,8 @@ export default function Contact() {
                   <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', delay: 0.1 }} className="flex h-16 w-16 items-center justify-center rounded-full bg-sand-200 text-ink-900">
                     <Check size={28} />
                   </motion.div>
-                  <h3 className="mt-6 font-display text-2xl text-sand-50">Your email app should be open</h3>
-                  <p className="mt-2 text-sand-300/70">Press send there and I'll get back to you soon.</p>
+                  <h3 className="mt-6 font-display text-2xl text-sand-50">Your message is ready</h3>
+                  <p className="mt-2 text-sand-300/70">Choose Gmail or your email app, press send there, and I'll get back to you soon.</p>
                   <button type="button" onClick={() => { setSent(false); setForm({ name: '', email: '', message: '' }); }} className="mt-6 text-sm text-sand-300 underline-offset-4 hover:underline">
                     Write another message
                   </button>

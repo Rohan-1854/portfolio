@@ -4,6 +4,7 @@ import { achievements, education, experience, profile, skills } from '../data/pr
 import { projects } from '../data/projects';
 import { certificates } from '../data/certificates';
 import { askRohan, type ChatMsg } from '../lib/askRohan';
+import { openEmail } from './EmailDialog';
 import RichText from './RichText';
 import { navigate } from '../lib/router';
 import { lockScroll, scrollToId } from '../lib/scroll';
@@ -244,7 +245,7 @@ export default function Terminal() {
       case 'github': window.open(profile.socials.github, '_blank'); print(<Ok>opening github ...</Ok>); break;
       case 'linkedin': window.open(profile.socials.linkedin, '_blank'); print(<Ok>opening linkedin ...</Ok>); break;
       case 'leetcode': window.open(profile.socials.leetcode, '_blank'); print(<Ok>opening leetcode ...</Ok>); break;
-      case 'email': window.location.href = `mailto:${profile.email}`; print(<Ok>opening mail client ...</Ok>); break;
+      case 'email': openEmail(); print(<Ok>opening email options ...</Ok>); break;
       case 'cd': {
         const s = arg.toLowerCase().replace(/\/$/, '');
         const target = SECTIONS.find((x) => x.startsWith(s) && s);
