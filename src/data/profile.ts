@@ -83,8 +83,8 @@ export const experience: Experience[] = [
 
 export const education = [
   { school: 'Lovely Professional University', degree: 'B.Tech, Computer Science & Engineering', detail: 'CGPA 7.6', period: '2023 – Present', place: 'Phagwara, Punjab' },
-  { school: 'Primus Public School', degree: 'Intermediate (Class XII)', detail: '81.2%', period: '2020 – 2022', place: 'Muzaffarpur, Bihar' },
-  { school: 'Primus Public School', degree: 'Matriculation (Class X)', detail: '92.8% · AWES All-India Merit Scholarship', period: '2019 – 2020', place: 'Muzaffarpur, Bihar' },
+  { school: 'Primus Public School', degree: 'Intermediate (Class XII)', detail: '82%', period: '2020 – 2022', place: 'Muzaffarpur, Bihar' },
+  { school: 'Primus Public School', degree: 'Matriculation (Class X)', detail: '93% · AWES All-India Merit Scholarship', period: '2019 – 2020', place: 'Muzaffarpur, Bihar' },
 ];
 
 export const achievements: { title: string; detail: string; date: string; link?: string }[] = [
