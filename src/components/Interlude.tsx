@@ -108,7 +108,7 @@ export default function Interlude() {
 
   return (
     <section ref={ref} aria-label="What I do" className="pointer-events-none relative -mb-[40vh] h-[470vh]">
-      <motion.div style={{ clipPath: frame, opacity: fade }} className="sticky top-0 h-[100svh] overflow-hidden bg-[#020306]">
+      <motion.div style={{ clipPath: frame, opacity: fade }} className="sticky top-0 h-[100lvh] overflow-hidden bg-[#020306]">
         <Orbit progress={progress} />
         {SHOTS.map((s, i) => <Shot key={s.line} i={i} progress={progress} />)}
         <motion.div style={{ opacity: pin }} className="absolute left-1/2 top-1/2">

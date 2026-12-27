@@ -77,6 +77,19 @@
   }
 }
 
+/* Phones and tablets: finger-sized controls, readable small text */
+@layer components {
+  @media (pointer: coarse) {
+    .tap, .btn { min-height: 44px; min-width: 44px; }
+    .tap { @apply inline-flex items-center; }
+    /* iPhones zoom the page when a field's text is smaller than 16px */
+    input, textarea { font-size: 16px !important; }
+  }
+}
+@media (max-width: 767px) {
+  :is(.text-\[10px\], .text-\[11px\], .chip):not(pre) { font-size: 12px; }
+}
+
 /* Film grain overlay */
 .grain::after {
   content: '';

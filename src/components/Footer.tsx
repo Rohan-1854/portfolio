@@ -12,7 +12,7 @@ export default function Footer() {
         <SiteLinks className="mt-6 text-sm text-sand-200" />
         <div className="mt-6 flex flex-col items-start justify-between gap-4 text-sm text-sand-300/60 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} {profile.name}. Designed & built with care.</p>
-          <a href="#top" className="inline-flex items-center gap-2 text-sand-300 transition hover:text-sand-50">
+          <a href="#top" className="tap inline-flex items-center gap-2 text-sand-300 transition hover:text-sand-50">
             Back to top <ArrowUp size={14} />
           </a>
         </div>

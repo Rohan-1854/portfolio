@@ -41,7 +41,8 @@ export default function ChatWidget() {
   }, [msgs]);
 
   useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 250);
+    // on a phone, focusing would open the keyboard over the suggestions
+    if (open && matchMedia('(pointer: fine)').matches) setTimeout(() => inputRef.current?.focus(), 250);
   }, [open]);
 
   const send = async (text: string) => {
@@ -88,7 +89,7 @@ export default function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10 }}
             onClick={() => { setOpen(true); setNudge(false); }}
-            className="glass-strong fixed bottom-24 right-5 z-[75] max-w-[220px] rounded-2xl rounded-br-sm px-4 py-3 text-left text-sm text-sand-100 shadow-2xl sm:right-6"
+            className="glass-strong fixed bottom-24 right-5 hidden sm:block z-[75] max-w-[220px] rounded-2xl rounded-br-sm px-4 py-3 text-left text-sm text-sand-100 shadow-2xl sm:right-6"
           >
             👋 Have a question about Rohan? <span className="text-sand-300">Ask the AI.</span>
           </motion.button>

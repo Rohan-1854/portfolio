@@ -14,7 +14,7 @@ export default function PageShell({ back = { href: '/', label: 'Home' }, plain =
   useEffect(() => initSmoothScroll(), []);
 
   return (
-    <div id="top" className={plain ? 'relative' : 'grain relative'}>
+    <div id="top" className={plain ? 'relative' : 'grain relative overflow-x-clip'}>
       {!plain && (
         <>
           <motion.div className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-sand-300 to-clay-400" style={{ scaleX: progress }} />
@@ -24,11 +24,11 @@ export default function PageShell({ back = { href: '/', label: 'Home' }, plain =
         </>
       )}
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 print:hidden">
-        <nav className="glass-strong mx-auto flex max-w-5xl items-center justify-between rounded-full px-4 py-2.5 sm:px-5" aria-label="Main">
-          <a href={back.href} className="flex items-center gap-2 text-sm text-sand-100 hover:text-sand-50"><ArrowLeft size={16} /> {back.label}</a>
+        <nav className="glass-strong relative mx-auto flex max-w-5xl items-center justify-between rounded-full px-4 py-2.5 sm:px-5" aria-label="Main">
+          <a href={back.href} className="tap flex items-center gap-2 text-sm text-sand-100 hover:text-sand-50"><ArrowLeft size={16} /> {back.label}</a>
           <div className="flex items-center gap-2">
             <ThemeSwitcher />
-            <a href="/#contact" className="rounded-full bg-sand-200 px-4 py-2 text-sm font-medium text-ink-900 transition hover:bg-sand-100">Hire me</a>
+            <a href="/#contact" className="tap rounded-full bg-sand-200 px-4 py-2 text-sm font-medium text-ink-900 transition hover:bg-sand-100">Hire me</a>
           </div>
         </nav>
       </header>

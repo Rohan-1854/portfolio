@@ -436,7 +436,7 @@ export default function Terminal() {
           >
             {matrix && <Matrix onDone={() => setMatrix(false)} />}
             <div className="flex items-center gap-2 border-b border-sand-200/10 bg-ink-900/60 px-4 py-3">
-              <button onClick={() => setOpen(false)} aria-label="Close terminal" className="h-3 w-3 rounded-full bg-[#ff5f57] hover:brightness-125" />
+              <button onClick={() => setOpen(false)} aria-label="Close terminal" className="relative h-3 w-3 rounded-full bg-[#ff5f57] before:absolute before:-inset-4 hover:brightness-125" />
               <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
               <span className="h-3 w-3 rounded-full bg-[#28c840]" />
               <span className="flex-1 text-center font-mono text-xs text-sand-400">visitor@rohan.dev: ~ (zsh)</span>

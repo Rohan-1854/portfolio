@@ -36,7 +36,7 @@ export default function Modal({ open, onClose, children, wide }: { open: boolean
             transition={{ type: 'spring', stiffness: 260, damping: 26 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <button onClick={onClose} aria-label="Close" className="absolute right-4 top-4 z-10 rounded-full bg-ink-900/70 p-2 text-sand-200 transition hover:rotate-90 hover:text-sand-50">
+            <button onClick={onClose} aria-label="Close" className="absolute right-4 top-4 z-10 rounded-full bg-ink-900/70 p-3 text-sand-200 transition hover:rotate-90 hover:text-sand-50">
               <X size={18} />
             </button>
             {children}

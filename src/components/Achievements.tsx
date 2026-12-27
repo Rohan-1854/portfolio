@@ -15,7 +15,7 @@ export default function Achievements() {
             <h3 className="mt-5 font-display text-lg leading-snug text-sand-50">{a.title}</h3>
             <p className="mt-2 text-sm text-sand-300/70">{a.detail}</p>
             <p className="mt-4 font-mono text-xs text-sand-400">{a.date}</p>
-            {a.link && <a href={a.link} target="_blank" rel="noreferrer" className="mt-3 inline-block text-xs text-sand-300 underline-offset-4 hover:text-sand-50 hover:underline">View profile ↗</a>}
+            {a.link && <a href={a.link} target="_blank" rel="noreferrer" className="tap mt-3 inline-block text-sm text-sand-300 underline-offset-4 hover:text-sand-50 hover:underline">View profile ↗</a>}
           </Reveal>
         ))}
       </div>

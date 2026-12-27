@@ -39,11 +39,11 @@ export default function Navbar({ onOpenPalette }: { onOpenPalette: () => void })
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
       <nav
-        className={`flex w-full max-w-5xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 sm:px-5 ${
+        className={`relative flex w-full max-w-5xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 sm:px-5 ${
           scrolled ? 'glass-strong shadow-2xl shadow-black/40' : 'border border-transparent'
         }`}
       >
-        <a href="#top" className="font-display text-xl font-semibold text-sand-50" aria-label="Back to top">
+        <a href="#top" className="tap font-display text-xl font-semibold text-sand-50" aria-label="Back to top">
           R<span className="text-sand-400">.</span>R
         </a>
 
@@ -65,7 +65,7 @@ export default function Navbar({ onOpenPalette }: { onOpenPalette: () => void })
           <SoundToggle className="hidden lg:flex" />
           <button
             onClick={() => window.dispatchEvent(new Event('open-terminal'))}
-            className="flex items-center gap-1.5 rounded-full border border-ok/25 px-3 py-1.5 font-mono text-xs text-ok transition hover:border-ok/60 hover:bg-ok/10"
+            className="tap flex items-center justify-center gap-1.5 rounded-full border border-ok/25 px-3 py-1.5 font-mono text-xs text-ok transition hover:border-ok/60 hover:bg-ok/10"
             aria-label="Open terminal"
             title="Open terminal (~)"
           >
@@ -73,15 +73,15 @@ export default function Navbar({ onOpenPalette }: { onOpenPalette: () => void })
           </button>
           <button
             onClick={onOpenPalette}
-            className="hidden items-center gap-1.5 rounded-full border border-sand-200/15 px-3 py-1.5 font-mono text-xs text-sand-300 transition hover:border-sand-300/40 sm:flex"
+            className="tap hidden items-center gap-1.5 rounded-full border border-sand-200/15 px-3 py-1.5 font-mono text-xs text-sand-300 transition hover:border-sand-300/40 sm:flex"
             aria-label="Open command palette"
           >
             <Command size={12} /> K
           </button>
-          <a href="#contact" className="hidden rounded-full bg-sand-200 px-4 py-2 text-sm font-medium text-ink-900 transition hover:bg-sand-100 sm:block">
+          <a href="#contact" className="tap hidden items-center rounded-full bg-sand-200 px-4 py-2 text-sm font-medium text-ink-900 transition hover:bg-sand-100 sm:flex">
             Hire me
           </a>
-          <button className="rounded-full p-2 text-sand-100 md:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}>
+          <button className="tap justify-center rounded-full p-2 text-sand-100 md:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}>
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
@@ -93,7 +93,7 @@ export default function Navbar({ onOpenPalette }: { onOpenPalette: () => void })
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="glass-strong absolute inset-x-4 top-20 rounded-3xl p-3 md:hidden"
+            className="glass-strong absolute inset-x-4 top-20 max-h-[calc(100svh-6rem)] overflow-y-auto rounded-3xl p-3 md:hidden"
           >
             {sections.map((s, i) => (
               <motion.a

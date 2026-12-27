@@ -114,7 +114,7 @@ export default function Projects() {
           <button
             key={f}
             onClick={() => setFilter(f)}
-            className={`relative rounded-full px-4 py-2 text-sm transition ${filter === f ? 'text-ink-900' : 'glass text-sand-200 hover:text-sand-50'}`}
+            className={`tap relative justify-center rounded-full px-4 py-2 text-sm transition ${filter === f ? 'text-ink-900' : 'glass text-sand-200 hover:text-sand-50'}`}
           >
             {filter === f && <motion.span layoutId="proj-filter" className="absolute inset-0 -z-10 rounded-full bg-sand-200" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
             {f}

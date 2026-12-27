@@ -47,7 +47,7 @@ export default function Experience() {
                 <div className="mt-6 flex flex-wrap items-center gap-2">
                   {e.stack.map((s) => <span key={s} className="chip">{s}</span>)}
                   {e.link && (
-                    <a href={e.link} target="_blank" rel="noreferrer" className="ml-auto inline-flex items-center gap-1 text-sm text-sand-300 hover:text-sand-50">
+                    <a href={e.link} target="_blank" rel="noreferrer" className="tap ml-auto inline-flex items-center gap-1 text-sm text-sand-300 hover:text-sand-50">
                       Certificate <ExternalLink size={13} />
                     </a>
                   )}

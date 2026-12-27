@@ -45,7 +45,7 @@ export default function Certifications() {
             <button
               key={c}
               onClick={() => setCat(c)}
-              className={`relative rounded-full px-4 py-2 text-sm transition ${cat === c ? 'text-ink-900' : 'glass text-sand-200 hover:text-sand-50'}`}
+              className={`tap relative justify-center rounded-full px-4 py-2 text-sm transition ${cat === c ? 'text-ink-900' : 'glass text-sand-200 hover:text-sand-50'}`}
             >
               {cat === c && <motion.span layoutId="cert-filter" className="absolute inset-0 -z-10 rounded-full bg-sand-200" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
               {c} <span className="ml-1 font-mono text-[10px] opacity-60">{n}</span>
@@ -107,8 +107,8 @@ export default function Certifications() {
               </AnimatePresence>
               {list.length > 1 && (
                 <>
-                  <button onClick={() => step(-1)} aria-label="Previous certificate" className="absolute left-6 top-1/2 -translate-y-1/2 rounded-full bg-ink-900/80 p-2 text-sand-100 hover:bg-sand-200 hover:text-ink-900"><ChevronLeft size={18} /></button>
-                  <button onClick={() => step(1)} aria-label="Next certificate" className="absolute right-6 top-1/2 -translate-y-1/2 rounded-full bg-ink-900/80 p-2 text-sand-100 hover:bg-sand-200 hover:text-ink-900"><ChevronRight size={18} /></button>
+                  <button onClick={() => step(-1)} aria-label="Previous certificate" className="absolute left-6 top-1/2 -translate-y-1/2 rounded-full bg-ink-900/80 p-3 text-sand-100 hover:bg-sand-200 hover:text-ink-900"><ChevronLeft size={18} /></button>
+                  <button onClick={() => step(1)} aria-label="Next certificate" className="absolute right-6 top-1/2 -translate-y-1/2 rounded-full bg-ink-900/80 p-3 text-sand-100 hover:bg-sand-200 hover:text-ink-900"><ChevronRight size={18} /></button>
                 </>
               )}
             </div>

@@ -37,9 +37,9 @@ export default function RecruiterPage() {
                   <p className="mt-2 text-sm">{c.status}</p>
                   <p className="mt-2 text-sm">{p.stack.join(', ')}</p>
                   <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-sand-50 [&_a]:underline [&_a]:underline-offset-4">
-                    <a href={`/work/${c.slug}`}>Case study</a>
-                    {p.live && <a href={p.live} target="_blank" rel="noreferrer">Live demo</a>}
-                    {p.github && <a href={p.github} target="_blank" rel="noreferrer">Source code</a>}
+                    <a className="tap" href={`/work/${c.slug}`}>Case study</a>
+                    {p.live && <a className="tap" href={p.live} target="_blank" rel="noreferrer">Live demo</a>}
+                    {p.github && <a className="tap" href={p.github} target="_blank" rel="noreferrer">Source code</a>}
                   </p>
                 </article>
               );

@@ -57,7 +57,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="grain relative">
+    <div className="grain relative overflow-x-clip">
       <AnimatePresence>{loading && <Loader key="loader" />}</AnimatePresence>
       <motion.div
         className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-sand-300 via-sand-400 to-clay-400"

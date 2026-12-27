@@ -24,13 +24,13 @@ export default function ThemeSwitcher() {
   }, []);
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="sm:relative">
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label="Change theme"
         aria-expanded={open}
         title="Change theme"
-        className="group flex h-8 items-center gap-1.5 rounded-full border border-sand-200/15 px-2.5 text-sand-300 transition hover:border-sand-300/40 hover:text-sand-50"
+        className="tap group flex h-8 items-center justify-center gap-1.5 rounded-full border border-sand-200/15 px-2.5 text-sand-300 transition hover:border-sand-300/40 hover:text-sand-50"
       >
         <Palette size={14} className="transition-transform duration-500 group-hover:rotate-[200deg]" />
         <span className="flex -space-x-1">
@@ -47,7 +47,7 @@ export default function ThemeSwitcher() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.96 }}
             transition={{ duration: 0.18 }}
-            className="glass-strong absolute right-0 top-11 z-50 max-h-[75vh] w-64 overflow-y-auto rounded-2xl p-2 shadow-2xl"
+            className="glass-strong absolute inset-x-0 top-[calc(100%+0.5rem)] z-50 max-h-[75svh] sm:left-auto sm:w-64 overflow-y-auto rounded-2xl p-2 shadow-2xl"
             data-lenis-prevent
             role="menu"
           >
