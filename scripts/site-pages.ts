@@ -28,7 +28,7 @@ function tags(p: Page) {
 }
 
 const person = {
-  '@type': 'Person', name: profile.name, url: SITE, jobTitle: profile.roles[0],
+  '@type': 'Person', name: profile.name, url: SITE, jobTitle: profile.title,
   sameAs: Object.values(profile.socials),
 };
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Award, BadgeCheck, ChevronLeft, ChevronRight, ExternalLink, FileText } from 'lucide-react';
+import { BadgeCheck, ChevronLeft, ChevronRight, ExternalLink, FileText } from 'lucide-react';
 import { certificates, certFile, certThumb, type Certificate } from '../data/certificates';
 import { Reveal, SectionHeading } from './ui';
 import Modal from './Modal';
@@ -10,6 +10,7 @@ type Cat = (typeof cats)[number];
 
 export default function Certifications() {
   const [cat, setCat] = useState<Cat>('Highlights');
+  const [all, setAll] = useState(false);
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   const list = useMemo(
@@ -38,7 +39,7 @@ export default function Certifications() {
         sub="From Oracle, Google, IBM, Deloitte, NPTEL, Coursera and more. Click any certificate to view the original."
       />
 
-      <Reveal className="mb-10 flex flex-wrap gap-2">
+      {all && <Reveal className="mb-10 flex flex-wrap gap-2">
         {cats.map((c) => {
           const n = c === 'All' ? certificates.length : c === 'Highlights' ? certificates.filter((x) => x.highlight).length : certificates.filter((x) => x.category === c).length;
           return (
@@ -52,11 +53,11 @@ export default function Certifications() {
             </button>
           );
         })}
-      </Reveal>
+      </Reveal>}
 
-      <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <AnimatePresence mode="popLayout">
-          {list.map((c, i) => (
+          {(all ? list : list.slice(0, 4)).map((c, i) => (
             <motion.button
               layout
               key={c.id}
@@ -75,12 +76,11 @@ export default function Certifications() {
                   className="h-full w-full object-cover object-top opacity-80 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/10 to-transparent" />
-                <span className="absolute left-4 top-4 rounded-full bg-ink-900/70 px-2.5 py-1 font-mono text-[10px] text-sand-200 backdrop-blur">{c.category}</span>
-                {c.highlight && <Award size={18} className="absolute right-4 top-4 text-sand-300 drop-shadow" />}
+                <span className="absolute left-3 top-3 hidden rounded-full sm:block bg-ink-900/70 px-2.5 py-1 font-mono text-[10px] text-sand-200 backdrop-blur">{c.category}</span>
               </div>
-              <div className="p-5">
-                <h3 className="font-medium leading-snug text-sand-50">{c.title}</h3>
-                <div className="mt-2 flex items-center justify-between gap-2 text-sm">
+              <div className="p-4">
+                <h3 className="text-sm font-medium leading-snug text-sand-50">{c.title}</h3>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 text-xs">
                   <span className="truncate text-sand-300/80">{c.issuer}</span>
                   <span className="shrink-0 font-mono text-xs text-sand-400">{c.date}</span>
                 </div>
@@ -89,6 +89,7 @@ export default function Certifications() {
           ))}
         </AnimatePresence>
       </motion.div>
+      {!all && <button onClick={() => { setAll(true); setCat('All'); }} className="btn-ghost mt-8">Show all {certificates.length} certificates</button>}
 
       <Modal open={!!open} onClose={() => setOpenIdx(null)} wide>
         {open && (

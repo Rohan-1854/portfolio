@@ -10,7 +10,7 @@ export default function Experience() {
 
   return (
     <section id="experience" className="section">
-      <SectionHeading eyebrow="02 · Experience" title="Where I've worked" sub="Internships and training where I applied security and AI skills to real tasks." />
+      <SectionHeading eyebrow="03 · Experience" title="Where I've worked" sub="Internships and training where I applied security and AI skills to real tasks." />
 
       <div ref={ref} className="relative pl-8 md:pl-12">
         {/* timeline track + animated fill */}

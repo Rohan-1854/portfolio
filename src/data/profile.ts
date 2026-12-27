@@ -4,7 +4,7 @@
 
 export const profile = {
   name: 'Rohan Raj',
-  roles: ['Cybersecurity Engineer', 'Penetration Tester & Malware Analyst', 'Incident Responder', 'AI Agent Builder', 'Secure Full-Stack Developer'],
+  title: 'Cybersecurity Engineer',
   tagline:
     'I find weaknesses before attackers do and respond fast when they strike: penetration testing, malware analysis, incident response and OSINT tooling, plus hardened, audited web platforms.',
   location: 'Phagwara, Punjab, India',
@@ -20,9 +20,16 @@ export const profile = {
     'Lately I have been working on multi-agent LLM systems with LangGraph and RAG, and on security-first web apps: hash-chained audit trails, encryption at rest, rate limiting and audited fixes backed by automated tests.',
     "My security focus is penetration testing, malware analysis and incident response. Outside of projects I solve algorithm problems, play CTFs and collect certificates in networking, cloud and AI.",
   ],
+  /** the results strip under the name: each one is backed by the page it links to */
+  results: [
+    { value: '13', label: 'security findings fixed in one audit', href: '/work/campus-lost-found' },
+    { value: '129', label: 'automated tests in one project', href: '/work/campus-lost-found' },
+    { value: '16+', label: 'security tools in one toolkit', href: '#projects' },
+    { value: '2nd', label: 'runner-up in a college CTF', href: '#achievements' },
+  ],
   stats: [
     { value: 300, suffix: '+', label: 'LeetCode problems' },
-    { value: 7, suffix: '', label: 'Projects built' },
+    { value: 8, suffix: '', label: 'Projects built' },
     { value: 26, suffix: '', label: 'Certificates' },
     { value: 2, suffix: '', label: 'Internships' },
   ],

@@ -38,7 +38,7 @@ export default function Loader() {
           exit: { opacity: 0, transition: { duration: 0.2 } },
         }}
       >
-        {profile.roles[0]}
+        {profile.title}
       </motion.div>
       <motion.div
         className="absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-sand-300 to-transparent"

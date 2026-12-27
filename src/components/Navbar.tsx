@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Command, Menu, SquareTerminal, X } from 'lucide-react';
-import SoundToggle from './SoundToggle';
-import ThemeSwitcher from './ThemeSwitcher';
+import { Menu, X } from 'lucide-react';
+import Tools from './Tools';
 
 export const sections = [
+  { id: 'projects', label: 'Projects' },
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'certifications', label: 'Certificates' },
   { id: 'contact', label: 'Contact' },
@@ -61,23 +60,7 @@ export default function Navbar({ onOpenPalette }: { onOpenPalette: () => void })
         </ul>
 
         <div className="flex items-center gap-2">
-          <ThemeSwitcher />
-          <SoundToggle className="hidden lg:flex" />
-          <button
-            onClick={() => window.dispatchEvent(new Event('open-terminal'))}
-            className="tap flex items-center justify-center gap-1.5 rounded-full border border-ok/25 px-3 py-1.5 font-mono text-xs text-ok transition hover:border-ok/60 hover:bg-ok/10"
-            aria-label="Open terminal"
-            title="Open terminal (~)"
-          >
-            <SquareTerminal size={13} /> <span className="hidden lg:inline">terminal</span>
-          </button>
-          <button
-            onClick={onOpenPalette}
-            className="tap hidden items-center gap-1.5 rounded-full border border-sand-200/15 px-3 py-1.5 font-mono text-xs text-sand-300 transition hover:border-sand-300/40 sm:flex"
-            aria-label="Open command palette"
-          >
-            <Command size={12} /> K
-          </button>
+          <Tools onSearch={onOpenPalette} />
           <a href="#contact" className="tap hidden items-center rounded-full bg-sand-200 px-4 py-2 text-sm font-medium text-ink-900 transition hover:bg-sand-100 sm:flex">
             Hire me
           </a>
@@ -109,7 +92,6 @@ export default function Navbar({ onOpenPalette }: { onOpenPalette: () => void })
               </motion.a>
             ))}
             <a href="/recruiter" className="block rounded-2xl px-4 py-3 text-sand-100 hover:bg-sand-100/5">Recruiter view</a>
-            <SoundToggle label className="px-4 py-3 text-sand-100" />
           </motion.div>
         )}
       </AnimatePresence>

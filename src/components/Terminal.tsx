@@ -115,7 +115,7 @@ export default function Terminal() {
  |  _ < (_) | | | | (_| | | | |  |  _ < (_| || |
  |_| \_\___/|_| |_|\__,_|_| |_|  |_| \_\__,_|/ |
                                            |__/ `}</pre>,
-          <span>Welcome! I'm <Hi>{profile.name}</Hi>, a <Hi>{profile.roles[0]}</Hi>.</span>,
+          <span>Welcome! I'm <Hi>{profile.name}</Hi>, a <Hi>{profile.title}</Hi>.</span>,
           <span>Type <Ok>help</Ok> to see commands, or <Ok>ask</Ok> &lt;question&gt; to ask my AI anything.</span>,
           <span>&nbsp;</span>,
         ];
@@ -162,7 +162,7 @@ export default function Terminal() {
         );
         break;
       case 'whoami':
-        print(<span><Hi>{profile.name}</Hi>: {profile.roles.join(' · ')}<br /><Dim>{profile.tagline}</Dim></span>);
+        print(<span><Hi>{profile.name}</Hi>: {profile.title}<br /><Dim>{profile.tagline}</Dim></span>);
         break;
       case 'about':
         print(<div className="space-y-1">{profile.about.map((p) => <p key={p}>{p}</p>)}</div>);
@@ -306,7 +306,7 @@ export default function Terminal() {
         print(
           <div>
             <div><Dim>Registrant:</Dim> {profile.name}</div>
-            <div><Dim>Role:</Dim> {profile.roles[0]}</div>
+            <div><Dim>Role:</Dim> {profile.title}</div>
             <div><Dim>Organization:</Dim> Lovely Professional University (B.Tech CSE)</div>
             <div><Dim>Location:</Dim> {profile.location}</div>
             <div><Dim>Status:</Dim> <Ok>clientHireProhibited: false</Ok> · <Ok>available</Ok></div>

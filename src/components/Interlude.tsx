@@ -3,17 +3,17 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, us
 import { animateWhileVisible } from '../lib/frame';
 import { createEarth } from '../lib/earth';
 
-// Pinned "film" scene between the hero and About: a frame opens to full screen
+// Pinned "film" scene between the hero and the scam demo: a frame opens to full screen
 // on Earth from orbit, scrolling takes it from night, through sunrise, to day, and
-// the camera then dives towards Punjab and dissolves into About, so it reads as one shot.
+// the camera then dives towards Punjab and dissolves into the demo, where a text arrives on a phone.
 const SHOTS = [
   { line: 'Find the weakness.', sub: 'Penetration testing, malware analysis and OSINT' },
   { line: 'Respond when it strikes.', sub: 'Incident response and threat analysis' },
   { line: 'Build it to hold.', sub: 'Hardened, audited web platforms and AI agents' },
 ];
 
-// the section is 470vh tall: 240vh of story, 58vh of dive, 32vh over Punjab, then 40vh where About slides in
-const STORY = 240 / 370, ARRIVE = 298 / 370, DIVE = 330 / 370;
+// the section is 290vh tall: 102vh of story, 32vh of dive, 22vh over Punjab, then 34vh for the hand-over (the next section starts 12vh early, hidden by its own top padding)
+const STORY = 102 / 190, ARRIVE = 134 / 190, DIVE = 156 / 190;
 const RAD = Math.PI / 180;
 const HOME = { lon: 75.8, lat: 31.2 }; // Phagwara, Punjab
 
@@ -82,8 +82,8 @@ export default function Interlude() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.0005 });
   // the scene starts as a framed screen on the page, opens to full bleed, and dissolves at the end
-  const frame = useTransform(progress, [0, 0.05], ['inset(12% 9% 12% 9% round 32px)', 'inset(0% 0% 0% 0% round 0px)']);
-  const bars = useTransform(progress, [0, 0.06, STORY, STORY + 0.07], [0, 1, 1, 0]);
+  const frame = useTransform(progress, [0, 0.07], ['inset(12% 9% 12% 9% round 32px)', 'inset(0% 0% 0% 0% round 0px)']);
+  const bars = useTransform(progress, [0, 0.08, STORY, STORY + 0.07], [0, 1, 1, 0]);
   const fade = useTransform(progress, [DIVE - 0.022, DIVE + 0.025], [1, 0]);
   const pin = useTransform(progress, [ARRIVE - 0.004, ARRIVE + 0.012], [0, 1]);
 
@@ -107,7 +107,7 @@ export default function Interlude() {
   }
 
   return (
-    <section ref={ref} aria-label="What I do" className="pointer-events-none relative -mb-[40vh] h-[470vh]">
+    <section ref={ref} aria-label="What I do" className="pointer-events-none relative -mb-[52vh] h-[290vh]">
       <motion.div style={{ clipPath: frame, opacity: fade }} className="sticky top-0 h-[100lvh] overflow-hidden bg-[#020306]">
         <Orbit progress={progress} />
         {SHOTS.map((s, i) => <Shot key={s.line} i={i} progress={progress} />)}

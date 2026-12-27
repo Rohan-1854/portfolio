@@ -13,27 +13,6 @@ import HeroEarth from './HeroEarth';
  *  plays behind the hero. Without it, an animated particle network is shown. */
 const HERO_VIDEO = '/hero.mp4';
 
-function useTypewriter(words: string[], run: boolean) {
-  const [text, setText] = useState('');
-  useEffect(() => {
-    if (!run) return;
-    let w = 0, c = 0, deleting = false;
-    let t: ReturnType<typeof setTimeout>;
-    const tick = () => {
-      const word = words[w];
-      c += deleting ? -1 : 1;
-      setText(word.slice(0, c));
-      let delay = deleting ? 40 : 85;
-      if (!deleting && c === word.length) { deleting = true; delay = 1600; }
-      else if (deleting && c === 0) { deleting = false; w = (w + 1) % words.length; delay = 300; }
-      t = setTimeout(tick, delay);
-    };
-    t = setTimeout(tick, 400);
-    return () => clearTimeout(t);
-  }, [words, run]);
-  return text;
-}
-
 function ParticleField() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -107,7 +86,6 @@ function ParticleField() {
 
 export default function Hero({ ready }: { ready: boolean }) {
   const [hasVideo, setHasVideo] = useState(true);
-  const role = useTypewriter(profile.roles, ready);
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 600], [0, 160]);
   const opacity = useTransform(scrollY, [0, 500], [1, 0]);
@@ -183,27 +161,39 @@ export default function Hero({ ready }: { ready: boolean }) {
           initial={{ opacity: 0 }}
           animate={ready ? { opacity: 1 } : {}}
           transition={{ delay: 0.9, duration: 0.8 }}
-          className="mt-6 font-mono text-lg text-sand-300 sm:text-2xl"
+          className="mt-6 font-display text-2xl font-medium text-sand-100 sm:text-4xl"
         >
-          <span className="text-sand-500">&gt; </span>
-          {role}
-          <span className="ml-0.5 inline-block h-6 w-[2px] translate-y-1 animate-pulse bg-sand-300" />
+          {profile.title}
         </motion.div>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={ready ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1.05, duration: 0.8 }}
-          className="mt-6 max-w-xl text-base leading-relaxed text-sand-200/75 sm:text-lg"
+          className="mt-5 max-w-xl text-base leading-relaxed text-sand-200/75 sm:text-lg"
         >
           {profile.tagline}
         </motion.p>
 
-        <motion.div
+        <motion.dl
           initial={{ opacity: 0, y: 20 }}
           animate={ready ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1.2, duration: 0.8 }}
-          className="mt-10 flex max-w-xl flex-wrap items-center gap-3"
+          className="mt-8 grid max-w-xl grid-cols-2 gap-x-6 gap-y-5 border-y border-sand-200/20 py-5 sm:grid-cols-4"
+        >
+          {profile.results.map((r) => (
+            <div key={r.label} className="relative flex flex-col-reverse justify-end">
+              <dt className="mt-1 text-sm leading-snug text-sand-200"><a href={r.href} className="after:absolute after:inset-0 hover:underline hover:underline-offset-4">{r.label}</a></dt>
+              <dd className="font-display text-3xl font-semibold text-sand-50 sm:text-4xl">{r.value}</dd>
+            </div>
+          ))}
+        </motion.dl>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={ready ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 1.35, duration: 0.8 }}
+          className="mt-8 flex max-w-xl flex-wrap items-center gap-3"
         >
           <Magnetic><a href="#projects" className="btn-primary">View my work</a></Magnetic>
           <a href={profile.resume} target="_blank" rel="noreferrer" className="btn-ghost">
@@ -228,19 +218,9 @@ export default function Hero({ ready }: { ready: boolean }) {
         </motion.div>
       </motion.div>
 
-      <motion.button
-        onClick={() => window.dispatchEvent(new Event('open-terminal'))}
-        initial={{ opacity: 0 }}
-        animate={ready ? { opacity: 1 } : {}}
-        transition={{ delay: 1.8 }}
-        className="absolute bottom-8 left-6 hidden items-center gap-2 rounded-lg border border-sand-200/10 bg-ink-900/40 px-3 py-2 font-mono text-xs text-sand-300 backdrop-blur transition hover:border-ok/40 hover:text-ok md:flex"
-      >
-        press <kbd className="rounded border border-sand-200/20 px-1.5 text-sand-100">~</kbd> to open the terminal
-      </motion.button>
-
       <motion.a
-        href="#about"
-        aria-label="Scroll to About"
+        href="#demo"
+        aria-label="Scroll to the scam demo"
         initial={{ opacity: 0 }}
         animate={ready ? { opacity: 1 } : {}}
         transition={{ delay: 1.6 }}

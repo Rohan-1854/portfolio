@@ -5,7 +5,7 @@ import { initSmoothScroll } from '../lib/scroll';
 import Background from './Background';
 import Cursor from './Cursor';
 import SiteLinks from './SiteLinks';
-import ThemeSwitcher from './ThemeSwitcher';
+import Tools from './Tools';
 
 /** Frame shared by every page except the home page. */
 export default function PageShell({ back = { href: '/', label: 'Home' }, plain = false, children }: { back?: { href: string; label: string }; plain?: boolean; children: ReactNode }) {
@@ -27,7 +27,7 @@ export default function PageShell({ back = { href: '/', label: 'Home' }, plain =
         <nav className="glass-strong relative mx-auto flex max-w-5xl items-center justify-between rounded-full px-4 py-2.5 sm:px-5" aria-label="Main">
           <a href={back.href} className="tap flex items-center gap-2 text-sm text-sand-100 hover:text-sand-50"><ArrowLeft size={16} /> {back.label}</a>
           <div className="flex items-center gap-2">
-            <ThemeSwitcher />
+            <Tools />
             <a href="/#contact" className="tap rounded-full bg-sand-200 px-4 py-2 text-sm font-medium text-ink-900 transition hover:bg-sand-100">Hire me</a>
           </div>
         </nav>

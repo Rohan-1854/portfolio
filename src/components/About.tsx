@@ -19,7 +19,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 export default function About() {
   return (
     <section id="about" className="section">
-      <SectionHeading eyebrow="01 · About" title={<>Building software that is <span className="text-gradient italic">useful</span> and <span className="text-gradient italic">safe</span>.</>} />
+      <SectionHeading eyebrow="02 · About" title={<>Building software that is <span className="text-gradient italic">useful</span> and <span className="text-gradient italic">safe</span>.</>} />
 
       <div className="grid gap-6 lg:grid-cols-5">
         <Reveal className="glass rounded-3xl p-7 sm:p-9 lg:col-span-3">

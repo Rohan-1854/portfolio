@@ -4,6 +4,7 @@ import Loader from './components/Loader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Interlude from './components/Interlude';
+import ScamDemo from './components/ScamDemo';
 import About from './components/About';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
@@ -71,9 +72,10 @@ export default function App() {
       <main tabIndex={-1} className="outline-none focus-visible:ring-0 focus-visible:ring-offset-0">
         <Hero ready={!loading} />
         <Interlude />
+        <ScamDemo />
+        <Projects />
         <About />
         <Experience />
-        <Projects />
         <Skills />
         <Certifications />
         <Achievements />

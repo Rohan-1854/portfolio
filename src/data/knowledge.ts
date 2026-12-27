@@ -10,8 +10,9 @@ import { certificates } from './certificates.js';
 export function buildKnowledge(): string {
   const lines: string[] = [];
   lines.push(`# ${profile.name}`);
-  lines.push(`Headline: ${profile.roles.join(', ')}`);
+  lines.push(`Headline: ${profile.title}`);
   lines.push(`Summary: ${profile.tagline}`);
+  lines.push(`Selected results: ${profile.results.map((r) => `${r.value} ${r.label}`).join('; ')}`);
   lines.push(`Location: ${profile.location}`);
   lines.push(`Email: ${profile.email} | GitHub: ${profile.socials.github} | LinkedIn: ${profile.socials.linkedin} | LeetCode: ${profile.socials.leetcode} (300+ solved: 87 easy, 158 medium, 60 hard)`);
   lines.push(`Open to: internships and full-time roles in cybersecurity, AI and secure full-stack engineering.`);
@@ -28,7 +29,8 @@ export function buildKnowledge(): string {
     lines.push(
       `- ${p.title} (${p.date}; ${p.tags.join(', ')}): ${p.blurb} ${p.points.join(' ')} Stack: ${p.stack.join(', ')}.` +
         (p.github ? ` Code: ${p.github}.` : ' Code is private; available on request.') +
-        (p.live ? ` Live: ${p.live}.` : '') +
+        ` Problem: ${p.story.problem} Hard part: ${p.story.hard} Result: ${p.story.result}` +
+        (p.live ? ` Live: ${p.live}.${p.wakes ? ' (Free hosting: the first visit can take about 30 seconds.)' : ''}` : '') +
         (study ? ` Status: ${study.status} How it was made: ${study.made} Known limits: ${study.limits.join(' ')} Case study: /work/${study.slug}` : ''),
     );
   }

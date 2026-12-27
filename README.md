@@ -8,16 +8,18 @@
 
 [![Portfolio preview](docs/preview.jpg)](https://rohan-raj.vercel.app)
 
-Personal portfolio of **Rohan Raj**, cybersecurity engineer, AI agent builder and secure full-stack developer.
+Personal portfolio of **Rohan Raj**, cybersecurity engineer.
 Glass UI in beige and dark grey, with animations throughout.
 
 ## Features
 
+- **"Watch Aegis catch a scam"**: a message arrives, each check runs and a verdict appears. The results are recorded from the real Aegis engine (`src/data/scamDemo.ts`).
+- **Projects told as a story** (problem, what I built, hard part, result), each main one with a short recording of the real app that only downloads when you press play.
 - **"Ask Rohan" AI assistant**: a chatbot (Groq, GPT-OSS 120B) that answers questions about my work, grounded only in this site's data. It refuses off-topic requests, accepts only the visitor's own questions, blocks other sites and is rate limited on the server. If the AI is unavailable, it falls back to offline keyword answers.
-- **Interactive hacker terminal**: press <kbd>~</kbd>. Try `help`, `nmap rohan.dev`, `cat .secrets`, `ask <question>`, `sudo hire-rohan`.
+- **Interactive hacker terminal**: press <kbd>~</kbd>, or use the tools button in the navigation bar. Try `help`, `nmap rohan.dev`, `cat .secrets`, `ask <question>`, `sudo hire-rohan`.
 - **Live stats**: LeetCode (solved by difficulty, rank, streak) and GitHub (contribution calendar, languages, recent repos), fetched by serverless functions and cached for an hour.
 - **26 certifications** with real thumbnails, category filters and a viewer that opens the original PDF and verify links.
-- Projects with 3D tilt cards and filters, an experience timeline that draws itself as you scroll, and animated counters.
+- An experience timeline that draws itself as you scroll, and animated counters.
 - Smooth scrolling (Lenis), a Ctrl+K command palette, a custom cursor, a scroll progress bar and a loading screen.
 - Responsive, keyboard accessible, and respects `prefers-reduced-motion`.
 
@@ -46,6 +48,8 @@ Without it the chatbot runs in offline "quick answers" mode.
 |---|---|
 | Name, bio, stats, socials, experience, education, achievements, skills | `src/data/profile.ts` |
 | Projects | `src/data/projects.ts` |
+| Project recordings and screenshots | `public/shots/`, named in the `shots` field of `projects.ts` |
+| Results under the name | `results` in `src/data/profile.ts` |
 | Case studies (`/work/<slug>`) | `src/data/caseStudies.ts`, then `npm run og` for the link-preview images |
 | Security write-ups (`/writeups/<slug>`) | `src/data/writeups.ts` |
 | Certificates | `src/data/certificates.ts` |

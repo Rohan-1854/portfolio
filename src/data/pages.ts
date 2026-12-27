@@ -6,7 +6,7 @@ import { writeups } from './writeups';
 
 export type PageMeta = { path: string; title: string; description: string; image?: string; article?: boolean };
 
-export const HOME_TITLE = `${profile.name} | ${profile.roles[0]}`;
+export const HOME_TITLE = `${profile.name} | ${profile.title}`;
 
 export const pages: PageMeta[] = [
   { path: '/recruiter', title: `Recruiter view | ${profile.name}`, description: `${profile.name} on one page: top projects, skills, experience, resume and contact details.` },

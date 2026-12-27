@@ -4,7 +4,7 @@ import { caseStudies, type CaseStudy } from '../data/caseStudies';
 import { projects } from '../data/projects';
 import { profile } from '../data/profile';
 import PageShell, { H2, List } from './PageShell';
-import ProjectArt from './ProjectArt';
+import Shot from './Shot';
 import { Reveal } from './ui';
 
 const PARTS = [
@@ -29,8 +29,8 @@ export default function CasePage({ study: s }: { study: CaseStudy }) {
                 : <a href={`mailto:${profile.email}?subject=${encodeURIComponent(`${s.name} source code`)}`} className="btn-ghost"><Mail size={16} /> Ask to see the code</a>}
             </div>
           </motion.div>
-          <div style={{ viewTransitionName: 'project-cover' }} className={`glass relative aspect-[9/5] overflow-hidden rounded-3xl bg-gradient-to-br ${project?.accent ?? ''}`}>
-            <ProjectArt title={s.project} />
+          <div style={{ viewTransitionName: 'project-cover' }} className={`glass relative aspect-[8/5] overflow-hidden rounded-3xl bg-gradient-to-br ${project?.accent ?? ''}`}>
+            {project && <Shot p={project} eager />}
           </div>
         </div>
 
@@ -42,6 +42,18 @@ export default function CasePage({ study: s }: { study: CaseStudy }) {
             </div>
           ))}
         </dl>
+
+        {project?.wakes && <p className="mt-6 text-sm text-sand-300">The live demo is on free hosting and can take about 30 seconds to wake up. The recording above starts straight away.</p>}
+        {project?.shots && (
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {project.shots.alt.slice(1).map((alt, i) => (
+              <figure key={alt}>
+                <img src={`/shots/${project.shots!.name}-${i + 1}.webp`} alt="" width={1120} height={700} loading="lazy" className="w-full rounded-2xl ring-1 ring-sand-200/20" />
+                <figcaption className="mt-3 text-sm text-sand-200">{alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
 
         <div className="mt-16 grid gap-12 lg:grid-cols-[11rem_1fr]">
           <nav aria-label="On this page" className="hidden lg:block">

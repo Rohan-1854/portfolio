@@ -13,9 +13,17 @@ export default function RecruiterPage() {
     <PageShell plain back={{ href: '/', label: 'Full site' }}>
       <div className="mx-auto max-w-4xl text-sand-200">
         <h1 className="font-display text-5xl font-semibold text-sand-50 md:text-6xl">{profile.name}</h1>
-        <p className="mt-3 text-lg text-sand-100">{profile.roles[0]}, {profile.location}</p>
+        <p className="mt-3 text-lg text-sand-100">{profile.title}, {profile.location}</p>
         <p className="mt-1 font-medium text-ok">Open to internships and full-time roles</p>
         <p className="mt-5 max-w-2xl leading-relaxed">{profile.tagline}</p>
+        <dl className="mt-7 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+          {profile.results.map((r) => (
+            <div key={r.label} className="flex flex-col-reverse justify-end">
+              <dt className="text-sm leading-snug">{r.label}</dt>
+              <dd className="font-display text-3xl font-semibold text-sand-50">{r.value}</dd>
+            </div>
+          ))}
+        </dl>
         <div className="mt-7 flex flex-wrap gap-3 print:hidden">
           <a href={profile.resume} target="_blank" rel="noreferrer" className="btn-primary"><Download size={16} /> Resume (PDF)</a>
           <a href={`mailto:${profile.email}`} className="btn-ghost"><Mail size={16} /> Email me</a>
@@ -38,7 +46,7 @@ export default function RecruiterPage() {
                   <p className="mt-2 text-sm">{p.stack.join(', ')}</p>
                   <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-sand-50 [&_a]:underline [&_a]:underline-offset-4">
                     <a className="tap" href={`/work/${c.slug}`}>Case study</a>
-                    {p.live && <a className="tap" href={p.live} target="_blank" rel="noreferrer">Live demo</a>}
+                    {p.live && <a className="tap" href={p.live} target="_blank" rel="noreferrer">Live demo{p.wakes && ' (takes about 30 seconds to wake up)'}</a>}
                     {p.github && <a className="tap" href={p.github} target="_blank" rel="noreferrer">Source code</a>}
                   </p>
                 </article>

@@ -14,61 +14,7 @@ const Flow = ({ path, delay = 0, color = main }: { path: string; delay?: number;
   </>
 );
 
-const NODES: [number, number][] = [[50, 105], [115, 72], [115, 136], [180, 105], [245, 72], [245, 136], [310, 105]];
-const EDGES = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [4, 6], [5, 6]];
-
 const ART: Record<string, ReactNode> = {
-  // shield around a locked vault
-  Aegis: (
-    <>
-      {[[30, 78], [30, 104], [30, 130]].map(([x, y], i) => <Flow key={y} path={`M${x} ${y} H140`} delay={i * 0.7} color={hot} />)}
-      {[78, 104, 130].map((y, i) => <Flow key={y} path={`M220 ${y} H330`} delay={i * 0.7 + 1} />)}
-      <path d="M180 46 L224 60 V96 C224 124 204 142 180 150 C156 142 136 124 136 96 V60 Z" fill={panel} stroke={main} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M169 92 V82 a11 11 0 0 1 22 0 V92" fill="none" stroke={main} strokeWidth="3" />
-      <rect x="162" y="92" width="36" height="28" rx="6" fill={main} />
-      <circle cx="180" cy="106" r="4" fill={hot} className="art-pulse" />
-    </>
-  ),
-  // 7-node agent pipeline
-  'Ledger: AI Investment Research Agent': (
-    <>
-      {EDGES.map(([a, b]) => <Flow key={`${a}${b}`} path={`M${NODES[a]} L${NODES[b]}`} delay={NODES[a][0] / 130} />)}
-      {NODES.map(([x, y], i) => (
-        <g key={i}>
-          <circle cx={x} cy={y} r="11" fill={panel} stroke={i === 3 ? hot : main} strokeWidth="1.6" />
-          <circle cx={x} cy={y} r="4" fill={i === 3 ? hot : main} className="art-pulse" style={d(x / 130)} />
-        </g>
-      ))}
-    </>
-  ),
-  // hash-chained custody records
-  'Campus Lost & Found': (
-    <>
-      {[0, 1, 2].map((i) => <Flow key={i} path={`M${84 + i * 84} 108 H${108 + i * 84}`} delay={i * 0.6} color={hot} />)}
-      {['9f3a', 'c71e', '04bd', 'e852'].map((hash, i) => (
-        <g key={hash}>
-          <rect x={24 + i * 84} y="78" width="60" height="60" rx="9" fill={panel} stroke={main} strokeWidth="1.5" />
-          <path d={`M${46 + i * 84} 98 l6 6 l11 -12`} fill="none" stroke={hot} strokeWidth="2.5" strokeLinecap="round" className="art-pulse" style={d(i * 0.6)} />
-          <text x={54 + i * 84} y="126" textAnchor="middle" fontSize="11" fontFamily="JetBrains Mono, monospace" fill={c('sand-100')}>{hash}</text>
-        </g>
-      ))}
-    </>
-  ),
-  // radar sweep
-  'OSINT Toolkit': (
-    <>
-      {[18, 35, 52].map((r) => <circle key={r} cx="248" cy="102" r={r} fill="none" stroke={line} strokeWidth="1.2" />)}
-      <path d="M196 102 H300 M248 50 V154" stroke={line} strokeWidth="1" />
-      <g className="art-spin">
-        <path d="M248 102 L248 50 A52 52 0 0 1 293 76 Z" fill={c('sand-300', 0.28)} />
-        <path d="M248 102 L293 76" stroke={main} strokeWidth="2" />
-      </g>
-      {[[267, 79], [228, 121], [277, 115], [234, 82]].map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="4" fill={hot} className="art-pulse" style={d(i * 0.7)} />
-      ))}
-      <path d="M40 92 H140 M40 110 H112 M40 128 H126" stroke={line} strokeWidth="5" strokeLinecap="round" />
-    </>
-  ),
   // two ledgers meeting at a reconciliation gate
   PolicyFlow: (
     <>

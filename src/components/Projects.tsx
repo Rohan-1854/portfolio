@@ -1,85 +1,69 @@
 import { useRef, useState, type MouseEvent } from 'react';
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, Github, Star } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
 import { projects, type Project } from '../data/projects';
 import { caseStudyFor } from '../data/caseStudies';
 import { navigate } from '../lib/router';
 import { Reveal, SectionHeading } from './ui';
 import Modal from './Modal';
 import ProjectArt from './ProjectArt';
-import GitHubActivity from './GitHubActivity';
+import Shot from './Shot';
 
 const filters = ['All', 'AI', 'Full-Stack', 'Security', 'Backend', 'Frontend', 'Python'] as const;
 
-function TiltCard({ p, index, onOpen }: { p: Project; index: number; onOpen: () => void }) {
-  const mx = useMotionValue(0.5);
-  const my = useMotionValue(0.5);
-  const rx = useSpring(useTransform(my, [0, 1], [8, -8]), { stiffness: 200, damping: 20 });
-  const ry = useSpring(useTransform(mx, [0, 1], [-8, 8]), { stiffness: 200, damping: 20 });
-  const glowX = useTransform(mx, (v) => `${v * 100}%`);
-  const glowY = useTransform(my, (v) => `${v * 100}%`);
+const STORY = [['problem', 'Problem'], ['built', 'What I built'], ['hard', 'Hard part'], ['result', 'Result']] as const;
 
+const StoryList = ({ p, compact = false }: { p: Project; compact?: boolean }) => (
+  <dl className="space-y-3 text-sm leading-relaxed">
+    {STORY.map(([key, label]) => (
+      <div key={key} className={compact ? '' : 'grid gap-x-4 sm:grid-cols-[6.5rem_1fr]'}>
+        <dt className={`font-medium text-sand-50 ${compact ? 'inline' : ''}`}>{label}{compact && ': '}</dt>
+        <dd className={`${key === 'result' ? 'font-medium text-sand-50' : 'text-sand-200'} ${compact ? 'inline' : ''}`}>{p.story[key]}</dd>
+      </div>
+    ))}
+  </dl>
+);
+
+const appear = { initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, transition: { duration: 0.15 } }, transition: { duration: 0.45 } };
+
+/** Main projects: the real app on top, then its story and links. */
+function FeatureCard({ p, wide }: { p: Project; wide: boolean }) {
   const cover = useRef<HTMLDivElement>(null);
   const study = caseStudyFor(p.title);
-  // cards with a case study are links that expand into it; the rest open a pop-up
-  const Card = (study ? motion.a : motion.button) as typeof motion.button;
-  const click = (e: MouseEvent) => {
-    if (!study) return onOpen();
+  const openStudy = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    navigate(`/work/${study.slug}`, cover.current);
+    navigate(`/work/${study!.slug}`, cover.current);
   };
-
-  const move = (e: MouseEvent<HTMLElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width);
-    my.set((e.clientY - r.top) / r.height);
-  };
-  const leave = () => { mx.set(0.5); my.set(0.5); };
-
   return (
-    <Card
-      {...(study ? { href: `/work/${study.slug}` } : {})}
-      layout
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.45, delay: index * 0.04 }}
-      onClick={click}
-      onMouseMove={move}
-      onMouseLeave={leave}
-      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-      className={`glass group relative flex flex-col overflow-hidden rounded-3xl text-left ${p.featured ? 'md:col-span-2 lg:col-span-1' : ''}`}
-    >
-      {/* spotlight following the cursor */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: useTransform([glowX, glowY], ([x, y]) => `radial-gradient(400px circle at ${x} ${y}, rgb(var(--sand-200) / 0.12), transparent 50%)`) }}
-      />
-      <div ref={cover} className={`relative h-40 overflow-hidden bg-gradient-to-br ${p.accent}`}>
-        <ProjectArt title={p.title} />
-        <div className="absolute left-5 top-5 flex flex-wrap gap-1.5">
-          {p.tags.map((t) => <span key={t} className="rounded-full bg-ink-900/60 px-2.5 py-1 font-mono text-[10px] text-sand-200 backdrop-blur">{t}</span>)}
+    <motion.article {...appear} className={`glass flex flex-col overflow-hidden rounded-3xl ${wide ? 'md:col-span-2 lg:grid lg:grid-cols-[1.5fr_1fr]' : ''}`}>
+      <div ref={cover} className={`relative aspect-[8/5] overflow-hidden ${wide ? 'lg:aspect-auto lg:min-h-[27rem]' : ''}`}><Shot p={p} /></div>
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <h3 className="mb-5 font-display text-2xl leading-snug text-sand-50">{p.title}</h3>
+        <StoryList p={p} />
+        <p className="mt-5 text-xs leading-relaxed text-sand-300">{p.stack.join(', ')}</p>
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 pt-5 text-sm font-medium text-sand-50">
+          {study && <a href={`/work/${study.slug}`} onClick={openStudy} className="tap inline-flex items-center gap-1 underline underline-offset-4">Case study <ArrowUpRight size={15} /></a>}
+          {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="tap inline-flex items-center gap-1.5 underline underline-offset-4"><ExternalLink size={14} /> Live demo</a>}
+          {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="tap inline-flex items-center gap-1.5 underline underline-offset-4"><Github size={14} /> Code</a>}
         </div>
-        {p.featured && (
-          <span className="absolute right-4 top-4 flex items-center gap-1 rounded-full bg-sand-200 px-2.5 py-1 text-[10px] font-semibold text-ink-900">
-            <Star size={10} fill="currentColor" /> Featured
-          </span>
-        )}
+        {p.wakes && <p className="mt-2 text-xs leading-relaxed text-sand-300">The live demo is on free hosting and can take about 30 seconds to wake up. The recording starts straight away.</p>}
       </div>
+    </motion.article>
+  );
+}
+
+/** Smaller projects: a drawing, the same story, and a pop-up with the details. */
+function SmallCard({ p, onOpen }: { p: Project; onOpen: () => void }) {
+  return (
+    <motion.article {...appear} className="glass flex flex-col overflow-hidden rounded-3xl">
+      <div className={`relative h-28 overflow-hidden bg-gradient-to-br ${p.accent}`}><ProjectArt title={p.title} /></div>
       <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-xl leading-snug text-sand-50">{p.title}</h3>
-          <ArrowUpRight size={20} className="shrink-0 text-sand-400 transition duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-sand-50" />
-        </div>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-sand-200/70">{p.blurb}</p>
-        <div className="mt-5 flex flex-wrap gap-1.5">
-          {p.stack.slice(0, 4).map((s) => <span key={s} className="chip">{s}</span>)}
-          {p.stack.length > 4 && <span className="chip">+{p.stack.length - 4}</span>}
-        </div>
+        <h3 className="mb-4 font-display text-xl leading-snug text-sand-50">{p.title}</h3>
+        <StoryList p={p} compact />
+        <button onClick={onOpen} className="tap mt-auto self-start pt-4 text-sm font-medium text-sand-50 underline underline-offset-4">Details and code</button>
       </div>
-    </Card>
+    </motion.article>
   );
 }
 
@@ -104,10 +88,11 @@ export default function Projects() {
   const [filter, setFilter] = useState<(typeof filters)[number]>('All');
   const [open, setOpen] = useState<Project | null>(null);
   const list = filter === 'All' ? projects : projects.filter((p) => p.tags.includes(filter));
+  const main = list.filter((p) => p.shots), small = list.filter((p) => !p.shots);
 
   return (
     <section id="projects" className="section">
-      <SectionHeading eyebrow="03 · Projects" title={<>Things I've <span className="text-gradient italic">built</span></>} sub="AI agents, security-focused platforms and tools. Aegis, Campus Lost & Found and Ledger open as full case studies; the other cards show a summary." />
+      <SectionHeading eyebrow="01 · Projects" title={<>Things I've <span className="text-gradient italic">built</span></>} sub="Every recording shows the real app, with made-up data where it needs some. Press play, then read the problem, the hard part and the result." />
 
       <Reveal className="mb-10 flex flex-wrap gap-2">
         {filters.map((f) => (
@@ -122,15 +107,18 @@ export default function Projects() {
         ))}
       </Reveal>
 
-      <motion.div layout className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence>
-          {list.map((p, i) => <TiltCard key={p.title} p={p} index={projects.indexOf(p)} onOpen={() => setOpen(p)} />)}
+      <div className="grid gap-5 md:grid-cols-2">
+        <AnimatePresence mode="popLayout">
+          {main.map((p, i) => <FeatureCard key={p.title} p={p} wide={i === 0 && main.length % 2 === 1} />)}
         </AnimatePresence>
-      </motion.div>
+      </div>
+      <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence mode="popLayout">
+          {small.map((p) => <SmallCard key={p.title} p={p} onOpen={() => setOpen(p)} />)}
+        </AnimatePresence>
+      </div>
 
       <Proof />
-
-      <GitHubActivity />
 
       <Modal open={!!open} onClose={() => setOpen(null)}>
         {open && (
