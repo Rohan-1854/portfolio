@@ -35,16 +35,6 @@ const ART: Record<string, ReactNode> = {
       {[242, 262, 282].map((x, i) => <circle key={x} cx={x} cy="124" r="4.5" fill={hot} className="art-bob" style={d(i * 0.18)} />)}
     </>
   ),
-  // live CPU trace
-  'Real-Time Process Monitor': (
-    <>
-      {[72, 98, 124, 150].map((y) => <path key={y} d={`M24 ${y} H336`} stroke={c('sand-200', 0.15)} />)}
-      {Array.from({ length: 13 }, (_, i) => (
-        <rect key={i} x={28 + i * 24} y="90" width="12" height="60" rx="2" fill={c('sand-300', 0.28)} className="art-bar" style={d(-((i * 7) % 13) * 0.23)} />
-      ))}
-      <path d="M24 122 L64 112 L92 126 L124 84 L152 108 L188 98 L216 130 L250 76 L284 104 L336 90" fill="none" stroke={hot} strokeWidth="2.4" strokeLinejoin="round" pathLength={100} className="art-trace" />
-    </>
-  ),
 };
 
 export default function ProjectArt({ title }: { title: string }) {

@@ -8,7 +8,8 @@ import type { Project } from '../data/projects';
  */
 export default function Shot({ p, eager = false }: { p: Project; eager?: boolean }) {
   const [playing, setPlaying] = useState(false);
-  const { name, alt } = p.shots!;
+  const { name, alt, still } = p.shots!;
+  if (still) return <img src={`/shots/${name}-0.webp`} alt={alt[0]} width={1120} height={700} loading={eager ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover object-left-top" />;
   if (playing) {
     return (
       <video

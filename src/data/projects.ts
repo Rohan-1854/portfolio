@@ -14,7 +14,7 @@ export type Project = {
   /** the demo is on free hosting that sleeps, so the first visit can take about 30 seconds */
   wakes?: boolean;
   /** the real app, in public/shots: <name>.mp4 and <name>-0.webp, then -1, -2... for a case study; alt describes each picture */
-  shots?: { name: string; alt: string[] };
+  shots?: { name: string; alt: string[]; /** a picture only, no recording */ still?: boolean };
   featured?: boolean;
   accent: string; // gradient for the card cover
 };
@@ -44,6 +44,29 @@ export const projects: Project[] = [
     shots: { name: 'aegis', alt: ['Aegis scam checker with a red verdict: This looks like a scam', 'The Aegis checker reading a suspicious bank message', 'The list of reasons Aegis gives for its verdict'] },
     featured: true,
     accent: 'from-sand-300/40 via-clay-400/20 to-transparent',
+  },
+  {
+    title: 'SafeOwl',
+    blurb: 'A free Windows app that shows what is running on a PC, who made it, and warns about suspicious activity in plain language.',
+    story: {
+      problem: "Windows records signs of an attack, but in logs that most people will never open or understand.",
+      built: "A Windows app and background service that turn those logs into plain-language warnings.",
+      hard: "Catching attacks without crying wolf: weak signals stay quiet until several happen together.",
+      result: "Caught 40% of attack simulations after tuning and 11% of new ones. It works beside Defender, not instead of it.",
+    },
+    points: [
+      '31 rules in the Sigma format, mapped to MITRE ATT&CK, each tested with a matching and a non-matching event.',
+      'The service reads Sysmon events under its own limited account, is read-only and sends nothing over the network.',
+      'Measured with 146 Atomic Red Team simulations in a separate Windows 11 virtual machine, with the misses published too.',
+      '58 automated tests. Version 0.5.1 is a beta, and false alarms in everyday use have not been measured yet.',
+    ],
+    stack: ['Rust', 'TypeScript', 'React', 'Tauri', 'SQLite', 'Sysmon', 'Sigma', 'PowerShell'],
+    tags: ['Security'],
+    date: 'Dec 2026',
+    github: gh('safeowl'),
+    shots: { name: 'safeowl', alt: ['SafeOwl listing running apps, with one serious warning to check'], still: true },
+    featured: true,
+    accent: 'from-sand-200/35 via-ink-500/30 to-transparent',
   },
   {
     title: 'Ledger: AI Investment Research Agent',
@@ -176,25 +199,5 @@ export const projects: Project[] = [
     github: gh('The-Daily-Challenge-Bot'),
     live: 'https://daily-challenge-bot.netlify.app/',
     accent: 'from-clay-500/35 via-sand-300/15 to-transparent',
-  },
-  {
-    title: 'Real-Time Process Monitor',
-    blurb: 'A Python dashboard that shows running processes, CPU and memory live, and can end a process.',
-    story: {
-      problem: "It is hard to see which program is slowing a computer down.",
-      built: "A live web dashboard of every process, with its CPU and memory use.",
-      hard: "Keeping it light while it runs: it refreshes every two seconds and only holds the latest readings.",
-      result: "Working graphs and tables, and a runaway process can be ended from the page.",
-    },
-    points: [
-      'Live process table with CPU and memory per process, using psutil.',
-      'End a process from the dashboard.',
-      'Live CPU and memory graphs drawn with Plotly.',
-    ],
-    stack: ['Python', 'psutil', 'Dash', 'Plotly'],
-    tags: ['Python'],
-    date: '2025',
-    github: gh('Real-Time-Process-Monitoring-Dashboard'),
-    accent: 'from-sand-200/35 via-ink-500/30 to-transparent',
   },
 ];

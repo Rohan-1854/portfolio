@@ -92,7 +92,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="section">
-      <SectionHeading eyebrow="01 · Projects" title={<>Things I've <span className="text-gradient italic">built</span></>} sub="Every recording shows the real app, with made-up data where it needs some. Press play, then read the problem, the hard part and the result." />
+      <SectionHeading eyebrow="01 · Projects" title={<>Things I've <span className="text-gradient italic">built</span></>} sub="Every picture and recording shows the real app, with made-up data where it needs some. Have a look, then read the problem, the hard part and the result." />
 
       <Reveal className="mb-10 flex flex-wrap gap-2">
         {filters.map((f) => (
@@ -112,7 +112,7 @@ export default function Projects() {
           {main.map((p, i) => <FeatureCard key={p.title} p={p} wide={i === 0 && main.length % 2 === 1} />)}
         </AnimatePresence>
       </div>
-      <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {small.map((p) => <SmallCard key={p.title} p={p} onOpen={() => setOpen(p)} />)}
         </AnimatePresence>

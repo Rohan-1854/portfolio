@@ -7,7 +7,7 @@ import RichText from './RichText';
 const suggestions = [
   'What security work has Rohan done?',
   'Tell me about the OSINT Toolkit',
-  'What did he do at Deloitte?',
+  'What was the Deloitte job simulation?',
   'Which certifications does he have?',
   'Is he open to work?',
 ];

@@ -31,7 +31,7 @@ export const profile = {
     { value: 300, suffix: '+', label: 'LeetCode problems' },
     { value: 8, suffix: '', label: 'Projects built' },
     { value: 26, suffix: '', label: 'Certificates' },
-    { value: 2, suffix: '', label: 'Internships' },
+    { value: 31, suffix: '', label: 'Detection rules in SafeOwl' },
   ],
 };
 
@@ -47,9 +47,9 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    role: 'Cybersecurity Intern',
-    org: 'Deloitte (Forage)',
-    type: 'Virtual internship',
+    role: 'Cybersecurity Job Simulation',
+    org: 'Deloitte (via Forage)',
+    type: 'Virtual job simulation',
     period: 'Oct 2025 – Nov 2025',
     points: [
       'Performed cyber threat analysis and vulnerability assessment on simulated enterprise systems to identify security risks.',
@@ -61,8 +61,8 @@ export const experience: Experience[] = [
   {
     role: 'AI Trainer',
     org: 'Outlier',
-    type: 'Freelance',
-    period: 'Mar 2025 – Apr 2025',
+    type: 'Freelance · occasional',
+    period: 'Mar 2025 – Sep 2025',
     points: [
       'Evaluated and improved LLM responses with structured feedback to raise accuracy and reasoning quality.',
       'Annotated datasets and ranked prompt–response pairs used to train models.',
@@ -83,8 +83,8 @@ export const experience: Experience[] = [
 
 export const education = [
   { school: 'Lovely Professional University', degree: 'B.Tech, Computer Science & Engineering', detail: 'CGPA 7.6', period: '2023 – Present', place: 'Phagwara, Punjab' },
-  { school: 'Primus Public School', degree: 'Intermediate (Class XII)', detail: '82%', period: '2020 – 2022', place: 'Muzaffarpur, Bihar' },
-  { school: 'Primus Public School', degree: 'Matriculation (Class X)', detail: '93% · AWES All-India Merit Scholarship', period: '2019 – 2020', place: 'Muzaffarpur, Bihar' },
+  { school: 'Primus Public School', degree: 'Intermediate (Class XII)', detail: '81.2%', period: '2020 – 2022', place: 'Muzaffarpur, Bihar' },
+  { school: 'Primus Public School', degree: 'Matriculation (Class X)', detail: '92.8% · AWES All-India Merit Scholarship', period: '2019 – 2020', place: 'Muzaffarpur, Bihar' },
 ];
 
 export const achievements: { title: string; detail: string; date: string; link?: string }[] = [
@@ -96,12 +96,12 @@ export const achievements: { title: string; detail: string; date: string; link?:
 ];
 
 export const skills: { group: string; icon: string; items: string[] }[] = [
-  { group: 'Languages', icon: 'code', items: ['Python', 'JavaScript', 'TypeScript', 'C++', 'Java', 'PHP', 'SQL'] },
+  { group: 'Languages', icon: 'code', items: ['Python', 'JavaScript', 'TypeScript', 'C++', 'Rust', 'Java', 'PHP', 'SQL'] },
   { group: 'Frontend', icon: 'layout', items: ['React', 'Next.js', 'Tailwind CSS', 'HTML/CSS', 'Vite', 'React Flow'] },
-  { group: 'Backend', icon: 'server', items: ['Node.js', 'Express', 'Flask', 'Laravel', 'REST APIs', 'SSE', 'JWT'] },
+  { group: 'Backend', icon: 'server', items: ['Node.js', 'Express', 'FastAPI', 'Flask', 'Laravel', 'REST APIs', 'SSE', 'JWT'] },
   { group: 'AI / LLM', icon: 'brain', items: ['LangGraph.js', 'RAG', 'AI Agents', 'Groq / Llama', 'Claude API', 'Prompt Engineering'] },
   { group: 'Data', icon: 'database', items: ['MongoDB', 'MySQL', 'SQLite', 'Prisma', 'PostgreSQL'] },
   { group: 'Security', icon: 'shield', items: ['Burp Suite', 'Nmap', 'Wireshark', 'OSINT', 'AES / bcrypt', 'CSP / HSTS'] },
-  { group: 'Tools', icon: 'wrench', items: ['Git', 'GitHub', 'Linux', 'Vercel', 'Netlify', 'Vitest', 'PHPUnit'] },
+  { group: 'Tools', icon: 'wrench', items: ['Git', 'GitHub', 'Docker', 'Linux', 'Vercel', 'Netlify', 'Vitest', 'PHPUnit'] },
   { group: 'Soft skills', icon: 'users', items: ['Communication', 'Problem-solving', 'Teamwork', 'Leadership', 'Adaptability'] },
 ];
