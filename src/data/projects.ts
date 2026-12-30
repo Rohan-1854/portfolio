@@ -46,6 +46,30 @@ export const projects: Project[] = [
     accent: 'from-sand-300/40 via-clay-400/20 to-transparent',
   },
   {
+    title: 'SentryStream',
+    blurb: 'A drone video monitoring system that tracks people and vehicles and raises an alert when one enters or stays in a restricted zone.',
+    story: {
+      problem: "Nobody can watch several drone feeds at once and notice every person or vehicle that enters a restricted area.",
+      built: "A system that detects and tracks people and vehicles, scores what they do near a zone and alerts a web dashboard and an Android app.",
+      hard: "Not losing or repeating an alert when the vision worker crashes halfway through a video.",
+      result: "Killing the worker twice in a test gave the same alerts as an undisturbed run. The live demo replays drawn clips in your browser; the AI model runs only in the full version.",
+    },
+    points: [
+      'Fine-tuned YOLO26n for drone views, and cut the median time per frame from 31-34 ms to 16-19 ms by moving from PyTorch to TensorRT.',
+      'Kafka checkpoints, duplicate checks and a transactional outbox keep alerts correct after a crash.',
+      'NestJS services with REST, GraphQL and Socket.IO, a React dashboard and a React Native app that saves acknowledgements while offline.',
+      'Feeds are recorded clips played as live, with simulated drone positions. The public demo has no AI model, Kafka or database.',
+    ],
+    stack: ['Python', 'PyTorch', 'TensorRT', 'Kafka', 'NestJS', 'PostgreSQL', 'React', 'React Native', 'Docker'],
+    tags: ['AI', 'Full-Stack', 'Backend', 'Python'],
+    date: 'Dec 2026',
+    github: gh('sentrystream'),
+    live: 'https://rohan-1854.github.io/sentrystream/',
+    shots: { name: 'sentrystream', alt: ['The SentryStream demo: four people inside a restricted zone on a drawn clip, a map and a list of alerts'], still: true },
+    featured: true,
+    accent: 'from-clay-400/40 via-sand-300/20 to-transparent',
+  },
+  {
     title: 'SafeOwl',
     blurb: 'A free Windows app that shows what is running on a PC, who made it, and warns about suspicious activity in plain language.',
     story: {

@@ -29,7 +29,7 @@ export const profile = {
   ],
   stats: [
     { value: 300, suffix: '+', label: 'LeetCode problems' },
-    { value: 8, suffix: '', label: 'Projects built' },
+    { value: 9, suffix: '', label: 'Projects built' },
     { value: 26, suffix: '', label: 'Certificates' },
     { value: 31, suffix: '', label: 'Detection rules in SafeOwl' },
   ],
